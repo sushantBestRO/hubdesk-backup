@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<title>Best Roadways · JNPT hub · carting instruction</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- r15 (27 Nov 2026): the CHA / shipper answers the arrival notice here — CFS / yard, date, contact — instead of a mail trail.
+     Same no-login pattern as driver.html: the token in the link is the key. -->
+<style>
+  :root { --red:#C8102E; --ink:#1A1A1A; --sub:#555; --line:#E2E2E2; --soft:#F6F6F6; --green:#1E7B34; --gsoft:#E8F5EC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.45 Arial,sans-serif; }
+  header { border-bottom:3px solid var(--red); padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  header img { height:40px; width:auto; }
+  header b { font-size:15px; letter-spacing:.5px; }
+  main { padding:16px; max-width:640px; margin:0 auto; }
+  h2 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--sub); font-size:14px; margin-bottom:14px; }
+  .lr { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px; }
+  .lr .t { font-weight:bold; font-size:16px; } .lr .m { color:var(--sub); font-size:13px; margin:2px 0 8px; }
+  label { display:block; font-size:12px; font-weight:bold; color:var(--sub); margin:8px 0 3px; text-transform:uppercase; letter-spacing:.4px; }
+  input, select, textarea { width:100%; font:16px Arial,sans-serif; padding:10px; border:1px solid #BDBDBD; border-radius:8px; background:#fff; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .chk { display:flex; gap:8px; align-items:center; font-size:14px; margin-top:10px; } .chk input { width:auto; }
+  .btn { display:block; width:100%; min-height:54px; border:0; border-radius:10px; background:var(--red); color:#fff; font-size:18px; font-weight:bold; margin-top:14px; cursor:pointer; }
+  .btn.g { background:#fff; color:var(--ink); border:2px solid var(--ink); }
+  .btn[disabled] { background:#D9D9D9; color:#666; }
+  .ok { text-align:center; padding:36px 10px; } .ok div { font-size:56px; color:var(--green); }
+  .err { background:#FDECEF; color:var(--red); padding:12px; border-radius:8px; }
+  .same { background:var(--soft); border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:14px; }
+  .lock { color:var(--green); font-weight:bold; font-size:14px; }
+  .amt { font-size:28px; font-weight:bold; margin:6px 0; }
+  footer { color:var(--sub); font-size:12px; text-align:center; padding:18px; }
+</style>
+</head>
+<body>
+<header><img id="logo" alt="" src="" style="display:none"><b>BEST ROADWAYS LIMITED · JNPT (DRONAGIRI) HUB</b></header>
+<main id="app">Loading…</main>
+<footer id="foot"></footer>
+<script>
+var T = (location.search.match(/[?&]t=([a-f0-9]+)/i) || [])[1] || '', D = null;
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function call(body, ok, fail) {
+  fetch('api', { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); })
+    .then(function (j) { if (j.ok) ok(j.r); else fail(j.err || 'Error'); }).catch(function () { fail('No connection — please try again.'); });
+}
+function $(id) { return document.getElementById(id); }
+function tomorrow() { var d = new Date(Date.now() + 86400000); return d.toISOString().slice(0, 10); }
+function show() {
+  if (D.logo) { $('logo').src = D.logo; $('logo').style.display = ''; }
+  $('foot').textContent = 'Questions? Call our JNPT hub: ' + D.phone;
+  if (D.kind === 'CHARGE') return showCharge();
+  var cpOpts = '<option value="">— choose CFS / yard —</option>' + D.cps.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '<option value="__other">Other (type below)</option>';
+  var h = '<h2>Carting instruction</h2><div class="sub">M/s ' + esc(D.party) + ' — tell us where and when to deliver. Our planning desk allots the vehicle and mails you the truck number and driver mobile.' + (D.used ? '<br><b>Already answered on ' + esc(D.used) + '</b> — you can change it below.' : '') + '</div>';
+  if (D.rows.length > 1) h += '<div class="same"><label style="margin-top:0">Same instruction for all LRs</label><div class="row"><select id="allcp" onchange="copyAll()">' + cpOpts + '</select><input type="date" id="allon" value="' + tomorrow() + '" onchange="copyAll()"></div></div>';
+  h += D.rows.map(function (r, i) {
+    return '<div class="lr"><div class="t">' + esc(r.lr) + ' · ' + esc(r.pkgs) + ' pkgs</div><div class="m">' + esc(r.shipper) + (r.inv ? ' · Inv ' + esc(r.inv) : '') + ' · ' + esc(r.status) + '</div>' +
+      (r.locked ? '<div class="lock">✓ ' + esc(r.status) + '</div>' :
+      '<div class="row"><div><label>CFS / yard</label><select id="cp' + i + '" onchange="other(' + i + ')">' + cpOpts.replace('>' + esc(r.cp) + '<', ' selected>' + esc(r.cp) + '<') + '</select><input id="cpo' + i + '" placeholder="CFS / yard name" style="display:' + (r.cp && D.cps.indexOf(r.cp) < 0 ? '' : 'none') + ';margin-top:6px" value="' + (r.cp && D.cps.indexOf(r.cp) < 0 ? esc(r.cp) : '') + '"></div>' +
+      '<div><label>Deliver on</label><input type="date" id="on' + i + '" value="' + esc(r.on || tomorrow()) + '"></div></div>' +
+      '<div class="row"><div><label>Contact person at CFS</label><input id="pe' + i + '" value="' + esc(r.person) + '" placeholder="Name"></div><div><label>Mobile</label><input id="mo' + i + '" inputmode="tel" value="' + esc(r.mobile) + '" placeholder="10 digits"></div></div>' +
+      '<label class="chk"><input type="checkbox" id="nr' + i + '"> Not ready yet — hold in your godown</label>') + '</div>';
+  }).join('');
+  h += '<label>Your name</label><input id="nm" placeholder="Name of the person giving this instruction"><label>Note (optional)</label><textarea id="nt" rows="2" placeholder="e.g. Deliver after 10 AM, gate 3"></textarea>' +
+    '<button class="btn" id="go" onclick="send()">Send instruction</button>';
+  $('app').innerHTML = h;
+}
+function other(i) { $('cpo' + i).style.display = $('cp' + i).value === '__other' ? '' : 'none'; }
+function copyAll() { D.rows.forEach(function (r, i) { if (r.locked) return; if ($('allcp').value) { $('cp' + i).value = $('allcp').value; other(i); } $('on' + i).value = $('allon').value; }); }
+function send() {
+  var rows = D.rows.map(function (r, i) {
+    if (r.locked) return null; var cp = $('cp' + i).value; if (cp === '__other') cp = $('cpo' + i).value.trim();
+    return { lr: r.lr, cp: cp, on: $('on' + i).value, person: $('pe' + i).value.trim(), mobile: $('mo' + i).value.trim(), notReady: $('nr' + i).checked };
+  }).filter(function (x) { return x && (x.cp || x.notReady); });
+  if (!rows.length) { alert('Choose a CFS / yard (or tick "Not ready yet") for at least one LR.'); return; }
+  if ($('nm').value.trim().length < 2) { alert('Please type your name.'); return; }
+  $('go').disabled = true; $('go').textContent = 'Sending…';
+  call({ fn: 'ptySubmit', token: T, p: { rows: rows, name: $('nm').value.trim(), note: $('nt').value.trim() } }, done, function (e) { $('go').disabled = false; $('go').textContent = 'Send instruction'; alert(e); });
+}
+function showCharge() {
+  var c = D.charge || {};
+  var h = '<h2>Approval required</h2><div class="sub">M/s ' + esc(D.party) + '</div><div class="lr"><div class="t">' + esc(c.kind) + ' · LR ' + esc(c.lr) + '</div><div class="amt">₹ ' + esc(Number(c.amount || 0).toLocaleString('en-IN')) + '</div>' + (c.note ? '<div class="m">' + esc(c.note) + '</div>' : '') + '</div>';
+  if (c.status && c.status !== 'Asked') { $('app').innerHTML = h + '<div class="lock">' + esc(c.status) + ' on ' + esc(c.answeredAt) + '. Thank you.</div>'; return; }
+  h += '<label>Your name</label><input id="nm" placeholder="Name"><label>Remark (optional)</label><textarea id="nt" rows="2"></textarea>' +
+    '<button class="btn" onclick="ans(true)">Approve</button><button class="btn g" onclick="ans(false)">Decline</button>';
+  $('app').innerHTML = h;
+}
+function ans(ok) {
+  if ($('nm').value.trim().length < 2) { alert('Please type your name.'); return; }
+  call({ fn: 'ptySubmit', token: T, p: { ok: ok, name: $('nm').value.trim(), note: $('nt').value.trim() } }, done, function (e) { alert(e); });
+}
+function done(m) { $('app').innerHTML = '<div class="ok"><div>✓</div><h2>' + esc(m) + '</h2></div>'; }
+if (!T) $('app').innerHTML = '<div class="err">This link is not complete. Please open it again from our mail.</div>';
+else call({ fn: 'ptyData', token: T }, function (r) { D = r; show(); }, function (e) { $('app').innerHTML = '<div class="err">' + esc(e) + '</div>'; });
+</script>
+</body>
+</html>

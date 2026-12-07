@@ -1,0 +1,17 @@
+<header>
+  <div class="top">
+    <img id="logo" alt="Best Roadways — 40 years of excellence">
+    <div><div class="kick" id="kick">Hub desk</div><div class="h1" id="title">Rewari Hub Desk</div></div>
+  </div>
+  <div class="row">
+    <select id="hub"></select>
+    <select id="who"></select>
+  </div>
+  <div class="srch" id="srch" style="display:none"><input id="q" type="search" placeholder="Find vehicle / LR — e.g. GL9077" autocomplete="off"><button onclick="search()">Find</button><button id="rf" onclick="load(true);toast('Refreshing…')" title="Refresh">↻</button></div>
+  <div id="inst" style="display:none" class="ban amber">Install this desk as an app on the phone → <a href="#" onclick="install();return false">Install</a></div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><div class="empty">Loading…</div></main>
+<button class="fab" id="fab" onclick="report()" style="display:none">+ Report</button>
+<div id="sheet" onclick="if (event.target === this) closeSheet()"></div>
+<div id="toast"></div>

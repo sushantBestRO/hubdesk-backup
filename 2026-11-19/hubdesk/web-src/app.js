@@ -1,0 +1,483 @@
+/* BRL Hub Desk · v2.0 · 30 Oct 2026 (PHP + MySQL) — the desk page at bestroadways.com/hub.
+   Talks only to the server (/api) (POST {fn, args, sess} → {ok, r}). Shows the last data saved on the phone at once, then refreshes. */
+var GAS = false;
+var S = { hub: '', who: '', view: '', data: null, north: null, pick: {}, close: {}, bulk: {}, f: {}, open: {}, dfilter: 'at', bulkN: false, sel: {}, hi: '' };
+var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  obj: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } } };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function jq(s) { return esc(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
+function toast(msg, err) { var t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(function () { t.style.display = 'none'; }, err ? 6000 : 3500); }
+var SESS = BOOT.pin ? (LS.get('rh_sess') || '') : '';
+
+/* ---------- transport: google.script.run on the robot page, fetch → doPost on the website */
+function call(fn, args, ok, fail) {
+  if (GAS) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(fail);
+    if (fn === 'login') r.rhApiLogin(args[0], args[1]); else if (BOOT.pin) r.rhApiCall(SESS, fn, args); else r[fn].apply(r, args);
+    return;
+  }
+  var body = fn === 'login' ? { fn: 'login', pin: args[0], sess: args[1] } : { fn: fn, args: args, sess: SESS };
+  fetch(EXEC, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j.ok) ok(j.r); else fail({ message: j.err }); })
+    .catch(function () { fail({ message: 'No network — check the internet and try again' }); });
+}
+function api(fn, args, ok, tries) {
+  tries = tries || 0;
+  call(fn, args, ok, function (e) {
+    var m = String(e && e.message || e).replace(/^Exception:\s*/, '');
+    if (/^LOGIN:/.test(m)) { logout(); return; }
+    if (/robot is saving/i.test(m) && tries < 2) { toast('Saving… trying again'); setTimeout(function () { api(fn, args, ok, tries + 1); }, 8000); return; }
+    toast(m, true); busy(false);
+  });
+}
+
+/* ---------- PIN login */
+function pinScreen(msg) {
+  $('hub').style.display = 'none'; $('who').style.display = 'none'; $('nav').innerHTML = ''; $('srch').style.display = 'none'; $('fab').style.display = 'none';
+  $('main').innerHTML = '<div class="pinbox"><h2>Hub Desk</h2><div class="meta">Enter your PIN</div>' +
+    '<input id="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="8" style="margin-top:14px">' +
+    '<button class="btn" id="go">Open</button><div class="flag">' + esc(msg || '') + '</div></div>';
+  $('go').onclick = function () { login($('pin').value, ''); };
+  $('pin').onkeydown = function (e) { if (e.key === 'Enter') login(this.value, ''); };
+  setTimeout(function () { try { $('pin').focus(); } catch (e) {} }, 100);
+}
+function login(pin, sess) {
+  if (!sess) $('main').innerHTML = '<div class="empty">Checking…</div>';
+  call('login', [pin, sess], function (r) {
+    SESS = r.sess; LS.set('rh_sess', SESS); LS.set('rh_boot', JSON.stringify(r.boot));
+    for (var k in r.boot) BOOT[k] = r.boot[k];
+    start();
+  }, function (e) { LS.set('rh_sess', ''); SESS = ''; pinScreen(String(e && e.message || e).replace(/^Exception:\s*/, '')); });
+}
+function logout() { LS.set('rh_sess', ''); LS.set('rh_boot', ''); SESS = ''; pinScreen('Please enter your PIN again.'); }
+function busy(on) { Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (b) { if (on) { b.dataset.t = b.textContent; b.disabled = true; } else if (b.dataset.t) { b.textContent = b.dataset.t; } }); if (!on) render(); }
+
+/* ---------- start: on the website a saved pass + saved setup opens at once (no round trip) */
+$('logo').src = BOOT.logo;
+function bootUp() {
+  if (!BOOT.pin) { start(); return; }
+  var cb = LS.obj('rh_boot');
+  if (SESS && cb && cb.doers && cb.doers.length) { for (var k in cb) BOOT[k] = cb[k]; start(); return; }
+  if (SESS) login('', SESS); else pinScreen();
+}
+function start() {
+  $('hub').innerHTML = ''; $('who').innerHTML = ''; $('who').style.display = ''; $('hub').style.display = ''; $('srch').style.display = ''; $('fab').style.display = '';
+  BOOT.hubs.forEach(function (h) { var o = document.createElement('option'); o.value = h; o.textContent = h.charAt(0) + h.slice(1).toLowerCase() + ' hub'; $('hub').appendChild(o); });
+  var w0 = document.createElement('option'); w0.value = ''; w0.textContent = 'Who is tapping? (choose)'; $('who').appendChild(w0);
+  BOOT.doers.forEach(function (d) { var o = document.createElement('option'); o.value = d.key; o.textContent = d.name; $('who').appendChild(o); });
+  S.hub = LS.get('rh_hub') && BOOT.hubs.indexOf(LS.get('rh_hub')) > -1 ? LS.get('rh_hub') : (BOOT.hubs.indexOf('REWARI') > -1 ? 'REWARI' : BOOT.hubs[0]);
+  S.who = BOOT.doers.length === 1 ? BOOT.doers[0].key : (LS.get('rh_who') || '');
+  S.view = LS.get('rh_view') || (S.hub === 'REWARI' ? 'del' : 'veh');
+  $('hub').value = S.hub; $('who').value = S.who;
+  if (BOOT.hubs.length < 2) $('hub').style.display = 'none';
+  $('hub').onchange = function () { S.hub = this.value; LS.set('rh_hub', S.hub); S.view = S.hub === 'REWARI' ? 'del' : 'veh'; S.data = LS.obj('rh_d_' + S.hub); render(); load(); };
+  $('who').onchange = function () { S.who = this.value; LS.set('rh_who', S.who); };
+  if (BOOT.doers.length === 1) $('who').style.display = 'none';
+  $('q').onkeydown = function (e) { if (e.key === 'Enter') search(); };
+  S.data = LS.obj('rh_d_' + S.hub); S.north = LS.obj('rh_n');           // last data on this phone → shown at once
+  if (S.data) { prefill(); S.stale = true; render(); } else $('main').innerHTML = '<div class="empty">Loading…</div>';
+  load(true);
+  if (!window._rhTimer) window._rhTimer = setInterval(function () { if (!document.hidden && S.data && idle()) load(true); }, 120000);
+}
+function idle() { return !Object.keys(S.open).length && !S.bulkN && $('sheet').style.display !== 'flex' && !Object.keys(S.pick).some(function (k) { return S.pick[k] && !S.pick[k].preset; }); }
+
+function load(quiet) {
+  if (!quiet) $('main').innerHTML = '<div class="empty">Loading…</div>';
+  var hub = S.hub, left = S.hub === 'REWARI' ? 2 : 1, done = function () { if (--left === 0) { S.stale = false; render(); } };
+  api('rhApiData', [hub], function (d) { if (hub !== S.hub) return; S.data = d; LS.set('rh_d_' + hub, JSON.stringify(d)); S.pick = {}; S.close = {}; prefill(); done(); });
+  if (S.hub === 'REWARI') api('rhApiNorth', [], function (n) { S.north = n; LS.set('rh_n', JSON.stringify(n)); done(); });
+}
+function prefill() {   // the usual pattern is pre-selected; the desk confirms or changes it
+  (S.data.vehicles || []).forEach(function (v) {
+    v.lrs.forEach(function (l) {
+      var a = l.saved ? actOf(l.saved) : l.pre;
+      if (a) S.pick[v.trip + '|' + l.lr] = { action: a, pkgs: l.pkgs, short: false, reason: l.reason || '', until: l.until || '', preset: !l.saved };
+    });
+    if (v.closing) S.close[v.trip] = { status: v.closing, reason: v.holdReason, until: v.holdUntil };
+  });
+}
+function actOf(s) { s = String(s); return /^offloaded/i.test(s) ? 'Offloaded here' : /^partly/i.test(s) ? 'Partly offloaded' : /^continues/i.test(s) ? 'Continues on vehicle' : /^hold/i.test(s) ? 'Hold' : /^loaded/i.test(s) ? 'Loaded here' : ''; }
+
+/* ---------- render */
+function render() {
+  var d = S.data; if (!d) return;
+  var rew = S.hub === 'REWARI', N = S.north;
+  $('kick').textContent = (rew ? 'Rewari (Sangwari)' : S.hub.charAt(0) + S.hub.slice(1).toLowerCase()) + ' · ' + d.at;
+  $('title').textContent = rew ? 'Rewari Hub Desk' : S.hub + ' checkpoint';
+  if (!rew && S.view !== 'veh') S.view = 'veh';
+  var nav = '';
+  if (rew) nav = [['del', 'Delivery (' + (N ? nOpen().length : '…') + ')'], ['veh', 'Hub (' + d.vehicles.length + ')'], ['stock', 'Stock (' + d.stock.length + ')'], ['halt', 'Halts (' + d.halts.filter(function (h) { return h.card === 'OPEN'; }).length + ')']]
+    .map(function (x) { return '<button class="' + (S.view === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('');
+  $('nav').innerHTML = nav;
+  var h = S.stale ? '<div class="stale">Showing last saved · refreshing…</div>' : '';
+  h += S.view === 'del' ? delHtml() : S.view === 'stock' ? stockHtml() : S.view === 'halt' ? haltHtml() : vehHtml();
+  if (BOOT.pin) h += '<div class="out">' + esc(BOOT.email) + ' · <a href="#" onclick="logout();return false">Log out</a>' + (GAS ? '' : ' · <a href="#" onclick="load();return false">Refresh</a>') + '</div>';
+  $('main').innerHTML = h;
+  if (S.hi) { var el = $('k_' + S.hi); if (el) { el.classList.add('hi'); el.scrollIntoView({ block: 'center' }); } S.hi = ''; }
+}
+function go(v) { S.view = v; LS.set('rh_view', v); S.open = {}; S.bulkN = false; render(); window.scrollTo(0, 0); }
+
+/* ======================================================================== DELIVERY BOARD */
+var OPEN_RX = /^(at party|unloading|not unloading|left party|breakdown)/i;
+function nOpen() { return (S.north && S.north.rows || []).filter(function (r) { return OPEN_RX.test(r.status); }); }
+function delHtml() {
+  var N = S.north; if (!N) return '<div class="empty">Loading the delivery board…</div>';
+  var rows = N.rows, at = nOpen(), way = rows.filter(function (r) { return /^on the way/i.test(r.status); }), done = rows.filter(function (r) { return r.unloadedToday; });
+  var list = S.dfilter === 'way' ? way : S.dfilter === 'done' ? done : S.dfilter === 'all' ? rows : at;
+  var h = '<div class="filters">' + [['at', 'At party · ' + at.length], ['way', 'On the way · ' + way.length], ['done', 'Unloaded today · ' + done.length], ['all', 'All · ' + rows.length]]
+    .map(function (x) { return '<button class="' + (S.dfilter === x[0] ? 'on' : '') + '" onclick="S.dfilter=\'' + x[0] + '\';S.bulkN=false;render()">' + x[1] + '</button>'; }).join('') + '</div>';
+  if (S.bulkN) return h + bulkNHtml(at);
+  if (at.length > 1 && S.dfilter === 'at') h += '<button class="btn ghost small" style="margin:0 0 12px" onclick="S.bulkN=true;S.sel={};render()">Mark many unloaded · खाली (evening list)</button>';
+  if (!list.length) return h + '<div class="empty">' + (S.dfilter === 'at' ? 'No vehicle waiting at a party. 👍' : 'Nothing here.') + '</div>';
+  var g = {}, order = [];
+  list.forEach(function (r) { if (!g[r.veh]) { g[r.veh] = []; order.push(r.veh); } g[r.veh].push(r); });
+  order.sort(function (a, b) { return maxDays(g[b]) - maxDays(g[a]); });
+  return h + order.map(function (v) { return vehCardN(v, g[v]); }).join('');
+}
+function maxDays(rs) { return Math.max.apply(null, rs.map(function (r) { return Number(r.days) || 0; })); }
+function vehCardN(veh, rs) {
+  var r0 = rs[0], d = maxDays(rs), atp = rs.some(function (r) { return OPEN_RX.test(r.status); });
+  var chip = atp ? '<span class="chip ' + (d >= 2 ? 'red' : 'amber') + '">' + (d ? d + ' d at party' : 'At party') + '</span>' : /^unloaded/i.test(r0.status) ? '<span class="chip green">Unloaded</span>' : '<span class="chip">' + (r0.km !== '' ? r0.km + ' km to go' : 'On the way') + '</span>';
+  var h = '<div class="card' + (atp ? ' in' : '') + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="veh">' + esc(veh) + '</div>' + chip + '</div>';
+  if (r0.place) h += '<div class="meta">GPS: ' + esc(r0.place) + ' · ' + esc(r0.gpsAt) + (r0.km !== '' ? ' · ' + r0.km + ' km from ' + esc(r0.dest) : '') + '</div>';
+  return h + rs.map(drowHtml).join('') + '</div>';
+}
+function drowHtml(r) {
+  var k = r.key, o = S.open[k] || '', f = S.f[k] || {}, st = r.status, done = /^unloaded/i.test(st);
+  var h = '<div class="drow" id="k_' + esc(k.replace(/[^\w]/g, '_')) + '"><b>' + esc(r.consignee) + '</b> → <b>' + esc(r.dest) + '</b>';
+  h += '<div class="meta">' + esc(r.party) + ' · CN ' + esc(r.cns) + ' · ' + (r.pkgs || '—') + ' pkgs · ' + (r.kg ? Number(r.kg).toLocaleString('en-IN') + ' kg' : '—') + '</div>';
+  h += '<div class="meta">Booked ' + esc(r.date) + ' by <b>' + esc(r.office) + '</b>' + (r.contact ? ' (' + esc(r.contact) + ')' : '') + '</div>';
+  h += '<div style="margin-top:6px"><span class="chip ' + (done ? 'green' : /^not|^left|^break/i.test(st) ? 'red' : OPEN_RX.test(st) ? 'amber' : '') + '">' + esc(st) + '</span>' +
+    (r.reachedAt ? ' <span class="meta">reached ' + esc(r.reachedAt) + (r.reachedBy && !/^desk/i.test(r.reachedBy) ? ' (' + esc(r.reachedBy) + ')' : '') + '</span>' : '') +
+    (done ? ' <span class="meta">' + esc(r.unloadedAt) + ' · ' + esc(r.unloadedBy) + '</span>' : '') + '</div>';
+  if (r.reason) h += '<div class="flag">' + esc(r.reason) + '</div>';
+  if (r.instr) h += '<div class="ban ' + (r.lock ? 'red' : 'amber') + '">' + (r.lock === 'PAY' ? '🔒 Collect payment first — ' : r.lock === 'HOLD' ? '🔒 HOLD — do not deliver — ' : '') + esc(r.instr) + '</div>';
+  if (r.rule) h += '<div class="ban amber">★ ' + esc(r.rule) + '</div>';
+  if (r.paid) h += '<div class="ban green">Payment: ' + esc(r.paid) + '</div>';
+  if (r.det) h += '<div class="meta">Detention ₹' + esc(r.det) + '/day · ' + esc(r.detBy) + '</div>';
+  if (r.lastEsc) h += '<div class="meta">Booking office told ' + esc(r.lastEsc) + (r.esc > 1 ? ' (' + r.esc + ' times)' : '') + '</div>';
+  if (r.note) h += '<div class="meta">Note: ' + esc(r.note) + '</div>';
+  if (!done) {
+    var reached = !!r.reachedAt;
+    h += '<div class="seg c3">' +
+      '<button class="' + (reached ? 'done' : '') + '" onclick="nact(\'' + jq(k) + '\',\'reached\')">Reached<small>पहुँची</small></button>' +
+      '<button class="' + (/^unloading/i.test(st) ? 'on' : '') + '" onclick="nact(\'' + jq(k) + '\',\'unloading\')">Unloading<small>खाली हो रही</small></button>' +
+      '<button onclick="nact(\'' + jq(k) + '\',\'unloaded\')">Unloaded<small>खाली ✓</small></button></div>';
+    h += '<div class="seg c4"><button class="' + (o === 'not' ? 'on' : '') + '" onclick="tog(\'' + jq(k) + '\',\'not\')">Not unloading<small>खाली नहीं हो रही</small></button>' +
+      '<button class="' + (o === 'more' ? 'on' : '') + '" onclick="tog(\'' + jq(k) + '\',\'more\')">More<small>detention · payment · note</small></button></div>';
+    if (o === 'not') h += '<div class="more"><div><div class="lbl">Why not unloading</div><select onchange="fset(\'' + jq(k) + '\',\'reason\',this.value)"><option value="">Choose…</option>' +
+      S.north.reasons.map(function (x) { return '<option' + (f.reason === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+      '<div><div class="lbl">Note (optional)</div><input type="text" value="' + esc(f.note || '') + '" oninput="fset(\'' + jq(k) + '\',\'note\',this.value)" placeholder="e.g. party says tomorrow 10 am"></div>' +
+      '<button class="btn small" onclick="nact(\'' + jq(k) + '\',\'not\')">Save · tell ' + esc(r.contact || r.office || 'booking office') + '</button></div>';
+    if (o === 'more') h += moreHtml(r, f);
+  } else {
+    h += '<div class="links"><a href="#" onclick="nact(\'' + jq(k) + '\',\'reopen\');return false">Not unloaded — reopen</a><a href="#" onclick="report(\'dmg\',\'' + jq(k) + '\');return false">Damage / shortage</a></div>';
+  }
+  return h + '</div>';
+}
+function moreHtml(r, f) {
+  var k = r.key;
+  return '<div class="more">' +
+    '<div class="lbl">Detention confirmed</div><div class="grid2"><input type="number" inputmode="numeric" placeholder="₹ per day" value="' + esc(f.det || r.det || '') + '" oninput="fset(\'' + jq(k) + '\',\'det\',this.value)">' +
+    '<input type="text" placeholder="confirmed by (name)" value="' + esc(f.detBy || '') + '" oninput="fset(\'' + jq(k) + '\',\'detBy\',this.value)"></div>' +
+    '<button class="btn ghost small" onclick="nact(\'' + jq(k) + '\',\'detention\')">Save detention</button>' +
+    (r.lock === 'PAY' || r.toPay || /payment/i.test(r.instr) ? '<div class="lbl" style="margin-top:6px">Payment collected</div><div class="grid2"><input type="number" inputmode="numeric" placeholder="₹ amount" value="' + esc(f.amt || r.toPay || '') + '" oninput="fset(\'' + jq(k) + '\',\'amt\',this.value)">' +
+      '<select onchange="fset(\'' + jq(k) + '\',\'mode\',this.value)"><option value="">Mode…</option>' + S.north.payModes.map(function (x) { return '<option' + (f.mode === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+      '<button class="btn ghost small" onclick="nact(\'' + jq(k) + '\',\'paid\')">Save payment</button>' : '') +
+    '<div class="lbl" style="margin-top:6px">Desk note</div><input type="text" value="' + esc(f.dnote != null ? f.dnote : r.note || '') + '" oninput="fset(\'' + jq(k) + '\',\'dnote\',this.value)">' +
+    '<button class="btn ghost small" onclick="nact(\'' + jq(k) + '\',\'note\')">Save note</button>' +
+    '<div class="links"><a href="#" onclick="report(\'dmg\',\'' + jq(k) + '\');return false">Damage / shortage report</a><a href="#" onclick="report(\'inc\',\'' + jq(k) + '\');return false">Breakdown / accident</a><a href="#" onclick="report(\'ins\',\'' + jq(k) + '\');return false">Instruction received</a></div></div>';
+}
+function bulkNHtml(at) {
+  var n = Object.keys(S.sel).filter(function (k) { return S.sel[k]; }).length;
+  var h = '<div class="card in"><div class="lbl">Tick every vehicle that is unloaded (खाली)</div>';
+  h += at.map(function (r) {
+    return '<label class="check"><input type="checkbox" ' + (S.sel[r.key] ? 'checked' : '') + (r.lock ? ' disabled' : '') + ' onchange="S.sel[\'' + jq(r.key) + '\']=this.checked;render()"><div><b>' + esc(r.veh) + '</b> · ' + esc(r.consignee) + ' → ' + esc(r.dest) +
+      (r.lock ? '<div class="flag">🔒 ' + (r.lock === 'PAY' ? 'collect payment first' : 'hold') + '</div>' : '') + '</div></label>';
+  }).join('');
+  h += '<div class="more"><div class="lbl">Unloaded at (blank = now)</div><input type="datetime-local" value="' + esc(S.bulkAt || '') + '" onchange="S.bulkAt=this.value"></div>';
+  h += '<button class="btn" ' + (n ? '' : 'disabled') + ' onclick="bulkSave()">Save — ' + n + ' unloaded</button><button class="btn ghost small" onclick="S.bulkN=false;render()">Cancel</button></div>';
+  return h;
+}
+function bulkSave() {
+  if (needWho()) return;
+  var keys = Object.keys(S.sel).filter(function (k) { return S.sel[k]; }); if (!keys.length) return;
+  busy(true); toast('Saving…');
+  api('rhApiNorthAct', [{ keys: keys, who: S.who, act: 'unloaded', at: S.bulkAt || '' }], function (m) { toast(m); S.bulkN = false; S.sel = {}; S.bulkAt = ''; busy(false); load(true); });
+}
+function tog(k, w) { S.open[k] = S.open[k] === w ? '' : w; if (!S.open[k]) delete S.open[k]; render(); }
+function fset(k, f, v) { (S.f[k] = S.f[k] || {})[f] = v; }
+function nact(k, act) {
+  if (needWho()) return;
+  var f = S.f[k] || {}, p = { key: k, who: S.who, act: act };
+  var r = (S.north.rows || []).filter(function (x) { return x.key === k; })[0] || {};
+  if (act === 'unloaded' || act === 'unloading') { if (r.lock) { toast(r.lock === 'PAY' ? 'Collect the payment first — More → Payment collected' : 'Booking said HOLD — do not deliver', true); return; } }
+  if (act === 'unloaded' && !confirm(r.veh + ' unloaded at ' + r.consignee + '?' + (r.rule ? '\n\n★ ' + r.rule : ''))) return;
+  if (act === 'not') { if (!f.reason) { toast('Choose why it is not unloading', true); return; } p.reason = f.reason; p.note = f.note || ''; }
+  if (act === 'detention') { p.amount = f.det || r.det; p.by = f.detBy || ''; }
+  if (act === 'paid') { p.amount = f.amt || r.toPay; p.mode = f.mode || ''; }
+  if (act === 'note') p.note = f.dnote != null ? f.dnote : r.note;
+  busy(true); toast('Saving…');
+  api('rhApiNorthAct', [p], function (m) { toast(m); delete S.open[k]; delete S.f[k]; busy(false); load(true); });
+}
+
+/* ---------- report sheets: damage · incident · instruction */
+function sheet(title, html) { $('sheet').innerHTML = '<div class="box"><h3>' + esc(title) + '<a href="#" onclick="closeSheet();return false">✕</a></h3>' + html + '</div>'; $('sheet').style.display = 'flex'; }
+function closeSheet() { $('sheet').style.display = 'none'; $('sheet').innerHTML = ''; }
+function report(kind, key) {
+  if (!kind) {
+    sheet('Report', '<button class="btn" onclick="report(\'dmg\')">Damage / shortage / leakage</button><button class="btn" onclick="report(\'inc\')">Breakdown / accident</button>' +
+      '<button class="btn ghost" onclick="report(\'ins\')">Instruction received (payment / hold / POD)</button>');
+    return;
+  }
+  var r = key ? ((S.north && S.north.rows) || []).filter(function (x) { return x.key === key; })[0] || {} : {}, N = S.north || { dmgTypes: [], units: [], incTypes: [], insTypes: [] };
+  S.rep = { kind: kind, key: key || '', veh: r.veh || '', lr: r.cns || '', photos: [] };
+  var opt = function (list) { return '<option value="">Choose…</option>' + list.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(''); };
+  var vehBox = '<div><div class="lbl">Vehicle no.</div><input type="text" id="r_veh" value="' + esc(r.veh || '') + '" placeholder="RJ14GL1234" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\')"></div>';
+  if (kind === 'dmg') sheet('Damage / shortage', '<div class="more">' + vehBox +
+    '<div><div class="lbl">LR / CN</div><input type="text" id="r_lr" value="' + esc(r.cns || '') + '"></div>' +
+    '<div class="grid2"><div><div class="lbl">What</div><select id="r_type">' + opt(N.dmgTypes) + '</select></div><div><div class="lbl">Seal OK?</div><select id="r_seal"><option value="">—</option><option value="Y">Yes</option><option value="N">No / broken</option></select></div></div>' +
+    '<div class="grid2"><div><div class="lbl">Qty</div><input type="number" inputmode="numeric" id="r_qty"></div><div><div class="lbl">Unit</div><select id="r_unit">' + opt(N.units) + '</select></div></div>' +
+    '<div><div class="lbl">Consignor (whose material)</div><input type="text" id="r_cnor" value="' + esc(r.party || '') + '"></div>' +
+    '<div><div class="lbl">What happened</div><input type="text" id="r_note" placeholder="e.g. 2 pallets crushed, 30 boxes damaged"></div>' +
+    '<div><div class="lbl">Photos (up to 4)</div><input type="file" accept="image/*" capture="environment" multiple onchange="repPhotos(this)"><div class="thumbs" id="r_th"></div></div></div>' +
+    '<button class="btn" onclick="repSave()">Save &amp; mail booking office</button>');
+  if (kind === 'inc') sheet('Breakdown / accident', '<div class="more">' + vehBox +
+    '<div><div class="lbl">What happened</div><select id="r_type">' + opt(N.incTypes) + '</select></div>' +
+    '<div><div class="lbl">Where (place / highway / km stone)</div><input type="text" id="r_place" placeholder="e.g. Chhikli, Gujarat"></div>' +
+    '<div><div class="lbl">Driver mobile</div><input type="tel" inputmode="numeric" id="r_drv"></div>' +
+    '<div><div class="lbl">Note</div><input type="text" id="r_note" placeholder="e.g. shaft broken, load Mumbai → Delhi"></div>' +
+    '<div><div class="lbl">Photo</div><input type="file" accept="image/*" capture="environment" onchange="repPhotos(this)"><div class="thumbs" id="r_th"></div></div></div>' +
+    '<button class="btn" onclick="repSave()">Report now</button>');
+  if (kind === 'ins') sheet('Instruction received', '<div class="more">' +
+    '<div><div class="lbl">Vehicle no. or LR</div><input type="text" id="r_ref" value="' + esc(r.veh || '') + '"></div>' +
+    '<div><div class="lbl">Instruction</div><select id="r_type">' + opt(N.insTypes) + '</select></div>' +
+    '<div class="grid2"><div><div class="lbl">Amount ₹ (if payment)</div><input type="number" inputmode="numeric" id="r_amt"></div><div><div class="lbl">Who told you</div><input type="text" id="r_by" placeholder="e.g. Vinod ji"></div></div>' +
+    '<div><div class="lbl">Details</div><input type="text" id="r_note" placeholder="e.g. 46 bundles — hold at Sangwari"></div></div>' +
+    '<button class="btn" onclick="repSave()">Save instruction</button>');
+}
+function repPhotos(input) {
+  var files = Array.prototype.slice.call(input.files || [], 0, 4 - S.rep.photos.length);
+  files.forEach(function (f) {
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var m = 1280, r = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      S.rep.photos.push(c.toDataURL('image/jpeg', 0.7)); URL.revokeObjectURL(url);
+      $('r_th').innerHTML = S.rep.photos.map(function (p) { return '<img src="' + p + '">'; }).join('');
+    };
+    img.src = url;
+  });
+}
+function v(id) { var e = $(id); return e ? e.value : ''; }
+function repSave() {
+  if (needWho()) return;
+  var R = S.rep, done = function (m) { toast(m); closeSheet(); busy(false); load(true); };
+  if (R.kind === 'dmg') { busy(true); toast('Saving and mailing…'); api('rhApiDamage', [{ who: S.who, key: R.key, veh: v('r_veh'), lr: v('r_lr'), type: v('r_type'), qty: v('r_qty'), unit: v('r_unit'), seal: v('r_seal'), consignor: v('r_cnor'), note: v('r_note'), photos: R.photos }], done); }
+  if (R.kind === 'inc') { busy(true); toast('Reporting…'); api('rhApiIncident', [{ who: S.who, veh: v('r_veh'), type: v('r_type'), place: v('r_place'), driver: v('r_drv'), note: v('r_note'), photo: R.photos[0] || '' }], done); }
+  if (R.kind === 'ins') { busy(true); toast('Saving…'); api('rhApiInstr', [{ who: S.who, ref: v('r_ref'), type: v('r_type'), amount: v('r_amt'), by: v('r_by'), details: v('r_note') }], done); }
+}
+
+/* ---------- search: vehicle / LR */
+function search() {
+  var q = $('q').value.trim(); if (q.replace(/[^A-Za-z0-9]/g, '').length < 4) { toast('Type 4+ letters / digits of the vehicle or LR', true); return; }
+  sheet('Search · ' + q, '<div class="empty">Searching…</div>');
+  api('rhApiSearch', [q], function (res) {
+    if (!res.length) { sheet('Search · ' + q, '<div class="empty">Not found on the board, hub trips or GPS.</div>'); return; }
+    sheet('Search · ' + q, res.map(function (x) {
+      return '<div class="res"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(x.veh || '') + '</b><span class="chip">' + esc(x.src) + '</span></div>' +
+        '<div><b>' + esc(x.line) + '</b></div><div class="meta">' + esc(x.sub) + '</div>' + (x.where ? '<div class="meta">📍 ' + esc(x.where) + '</div>' : '') +
+        (x.key ? '<a href="#" onclick="showKey(\'' + jq(x.key) + '\');return false">Open on the board →</a>' : '') + '</div>';
+    }).join(''));
+  });
+}
+function showKey(k) { closeSheet(); S.view = 'del'; S.dfilter = 'all'; S.hi = k.replace(/[^\w]/g, '_'); render(); }
+
+/* ======================================================================== HUB VEHICLES (check-in, LR decisions) */
+function vehHtml() {
+  var vs = S.data.vehicles, inside = vs.filter(function (v) { return v.inside; }), out = vs.filter(function (v) { return !v.inside; });
+  if (!vs.length) return '<div class="empty">No vehicle is due at this hub right now.</div>';
+  var h = inside.map(cardHtml).join('');
+  if (!inside.length) h += '<div class="empty" style="padding:16px">No vehicle inside the hub yet. Vehicles on the way are below — if one is standing at the gate and GPS has not caught it, open it and press <b>Vehicle is here</b>.</div>';
+  if (out.length) h += '<details class="approach"' + (inside.length ? '' : ' open') + '><summary>On the way (' + out.length + ')</summary>' + out.map(cardHtml).join('') + '</details>';
+  return h;
+}
+function cardHtml(v) {
+  var fill = v.fill !== '' ? Math.round(Number(v.fill) * 100) : null, rew = S.hub === 'REWARI';
+  var chip = v.inside ? '<span class="chip red">Inside · since ' + esc(v.inAt) + (v.hoursIn !== '' ? ' (' + v.hoursIn + ' h)' : '') + '</span>'
+    : v.km !== '' ? '<span class="chip">' + v.km + ' km away</span>' : '<span class="chip">Not here yet</span>';
+  var h = '<div class="card' + (v.inside ? ' in' : '') + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="veh">' + esc(v.veh) + '</div>' + chip + '</div>';
+  h += '<div class="meta">' + esc(v.type || 'Type not in master') + (v.cap ? ' · ' + Number(v.cap).toLocaleString('en-IN') + ' kg' : '') + (v.kg ? ' · loaded ' + Number(v.kg).toLocaleString('en-IN') + ' kg' : '') + (fill !== null ? ' · <b>' + fill + '% full</b>' : '') + '</div>';
+  if (fill !== null) h += '<div class="bar"><i style="width:' + Math.min(100, fill) + '%"></i></div>';
+  h += '<div class="meta">' + esc(v.stops) + '</div>';
+  if (v.place) h += '<div class="meta">GPS: ' + esc(v.place) + ' · ' + esc(v.gpsAt) + '</div>';
+  if (v.inBy && /desk/i.test(v.inBy)) h += '<div class="meta">Checked in by ' + esc(v.inBy.replace(/^Desk · /, '')) + '</div>';
+  if (v.flag) h += '<div class="flag">⚠ ' + esc(v.flag) + '</div>';
+  if (/held/i.test(v.closing)) h += '<div class="flag">Vehicle held · ' + esc(v.holdReason) + '</div>';
+  if (!v.inside) h += '<button class="btn ghost small" onclick="checkin(\'' + v.trip + '\')">Vehicle is here — check in</button>';
+  var opts = rew ? ['Offloaded here', 'Partly offloaded', 'Continues on vehicle', 'Hold'] : ['Offloaded here', 'Loaded here', 'Continues on vehicle', 'Hold'];
+  h += bulkHtml(v, opts);
+  v.lrs.forEach(function (l) {
+    var k = v.trip + '|' + l.lr, p = S.pick[k] || {};
+    h += '<div class="lr"><b>' + esc(l.lr) + '</b> · ' + esc(l.party) + '<div class="meta">' + esc(l.consignee) + ' → <b>' + esc(l.dest) + '</b> · ' + (l.pkgs || '—') + ' pkgs · ' + (l.kg || '—') + ' kg' + (l.ewb ? ' · EWB ' + esc(l.ewb) + (l.ewbTill !== '—' ? ' till ' + esc(l.ewbTill) : '') : '') + '</div>';
+    h += '<div class="seg c4">' + opts.map(function (o) {
+      return '<button class="' + (p.action === o ? 'on' + (p.preset ? ' pre' : '') : '') + '" onclick="pick(\'' + jq(k) + '\',\'' + o + '\')">' + label(o) + '</button>'; }).join('') + '</div>';
+    if (p.preset && p.action) h += '<div class="meta">Usual pattern pre-selected — tap to confirm or change.</div>';
+    if (p.action === 'Offloaded here' || p.action === 'Partly offloaded') {
+      var part = p.action === 'Partly offloaded', rest = part && p.pkgs !== '' && l.pkgs ? Number(l.pkgs) - Number(p.pkgs) : null;
+      h += '<div class="more"><div><div class="lbl">' + (part ? 'Packages left at Rewari (of ' + (l.pkgs || '?') + ') · रेवाड़ी में उतरे पैकेज' : 'Packages offloaded') + '</div><input type="number" inputmode="numeric" placeholder="' + (part ? 'less than ' + (l.pkgs || '') : '') + '" value="' + esc(part && p.preset ? '' : p.pkgs) + '" oninput="setp(\'' + jq(k) + '\',\'pkgs\',this.value)"' + (part ? ' onchange="setp(\'' + jq(k) + '\',\'pkgs\',this.value,1)"' : '') + '></div>' +
+        (part ? '<div class="meta">' + (rest !== null && rest > 0 ? '<b>' + rest + ' pkgs continue</b> on this vehicle to ' + esc(l.dest) + ' · बाकी ' + rest + ' पैकेज इसी गाड़ी में आगे' : 'Type how many packages stay here; the rest go on in this vehicle.') + '</div>' : '') +
+        '<div><div class="lbl">Shortage / damage?</div><div class="yn"><button class="' + (!p.short ? 'on' : '') + '" onclick="setp(\'' + jq(k) + '\',\'short\',false,1)">No</button><button class="' + (p.short ? 'on' : '') + '" onclick="setp(\'' + jq(k) + '\',\'short\',true,1)">Yes</button></div></div>' +
+        '<div><div class="lbl">Photo' + (p.short ? ' (needed for shortage / damage)' : '') + '</div><input type="file" accept="image/*" capture="environment" onchange="photo(\'' + jq(k) + '\',this)">' + (p.photo ? '<div class="meta">✓ photo ready</div>' : '') + '</div></div>';
+    }
+    if (p.action === 'Hold') h += holdBox(k, p);
+    h += '</div>';
+  });
+  if (rew) {
+    var c = S.close[v.trip] || {};
+    h += '<div class="close"><div class="lbl">Vehicle closing status</div><div class="seg c4">' + BOOT.close.map(function (o) {
+      return '<button class="' + (c.status === o ? 'on' : '') + '" onclick="closeSet(\'' + v.trip + '\',\'status\',\'' + o + '\',1)">' + esc(o) + '</button>'; }).join('') + '</div>';
+    if (/held/i.test(c.status)) h += holdBox('V|' + v.trip, c, true);
+    if (/return/i.test(c.status)) h += '<div class="more"><div class="lbl">Return load — party / LR / destination</div><input type="text" value="' + esc(c.next || '') + '" oninput="closeSet(\'' + v.trip + '\',\'next\',this.value)"></div>';
+    h += '<div class="more"><div class="lbl">Note (optional)</div><input type="text" value="' + esc(c.note || '') + '" oninput="closeSet(\'' + v.trip + '\',\'note\',this.value)"></div>';
+    h += '<button class="btn ghost small" onclick="driverLink(\'' + v.trip + '\',\'' + esc(v.driver) + '\')">Send driver link on WhatsApp</button></div>';
+  }
+  var n = v.lrs.filter(function (l) { return (S.pick[v.trip + '|' + l.lr] || {}).action; }).length, ready = n === v.lrs.length && (!rew || (S.close[v.trip] || {}).status);
+  h += '<button class="btn" ' + (ready ? '' : 'disabled') + ' onclick="submit(\'' + v.trip + '\')">' + (ready ? 'Save — ' + v.lrs.length + ' LR' + (v.lrs.length > 1 ? 's' : '') : n + ' of ' + v.lrs.length + ' LRs chosen' + (rew && !(S.close[v.trip] || {}).status ? ' · choose closing status' : '')) + '</button>';
+  return h + '</div>';
+}
+/* one tap for many LRs (parcel trucks): all LRs, or only the LRs to one destination. Hold stays LR by LR (needs reason + time). */
+function bulkHtml(v, opts) {
+  if (v.lrs.length < 2) return '';
+  var dests = {}; v.lrs.forEach(function (l) { dests[l.dest] = (dests[l.dest] || 0) + 1; });
+  var keys = Object.keys(dests).sort(function (a, b) { return dests[b] - dests[a]; }), sel = S.bulk[v.trip] || '';
+  return '<div class="bulk"><div class="lbl">Same for all LRs</div>' +
+    (keys.length > 1 ? '<select onchange="S.bulk[\'' + v.trip + '\']=this.value"><option value="">All ' + v.lrs.length + ' LRs</option>' +
+      keys.map(function (d) { return '<option value="' + esc(d) + '"' + (sel === d ? ' selected' : '') + '>Only to ' + esc(d) + ' (' + dests[d] + ')</option>'; }).join('') + '</select>' : '') +
+    '<div class="seg ' + (opts.length > 3 ? 'c3' : 'c4') + '">' + opts.filter(function (o) { return o !== 'Hold' && o !== 'Partly offloaded'; }).map(function (o) {
+      return '<button onclick="bulk(\'' + v.trip + '\',\'' + o + '\')">' + label(o) + '</button>'; }).join('') + '</div>' +
+    '<div class="meta">Sets the chosen LRs in one tap. You can still change any single LR below.</div></div>';
+}
+function bulk(trip, a) {
+  var v = S.data.vehicles.filter(function (x) { return x.trip === trip; })[0], d = S.bulk[trip] || '', n = 0;
+  v.lrs.forEach(function (l) {
+    if (d && l.dest !== d) return;
+    var k = trip + '|' + l.lr, p = S.pick[k] = S.pick[k] || {};
+    p.action = a; p.preset = false; if (p.pkgs === undefined || p.pkgs === '') p.pkgs = l.pkgs; n++;
+  });
+  render(); toast(n + ' LR' + (n > 1 ? 's' : '') + ' set to ' + label(a));
+}
+function label(o) { return { 'Offloaded here': 'Offloaded here', 'Partly offloaded': 'Partly · कुछ उतरा', 'Continues on vehicle': 'Continues', 'Hold': 'Hold', 'Loaded here': 'Loaded here' }[o]; }
+function holdBox(k, p, veh) {
+  var setter = veh ? 'closeSet(\'' + jq(k.slice(2)) + '\',' : 'setp(\'' + jq(k) + '\',';
+  return '<div class="more"><div><div class="lbl">Hold reason</div><select onchange="' + setter + '\'reason\',this.value)"><option value="">Choose…</option>' +
+    BOOT.holdReasons.map(function (r) { return '<option' + (p.reason === r ? ' selected' : '') + '>' + esc(r) + '</option>'; }).join('') + '</select></div>' +
+    '<div><div class="lbl">Expected release time</div><input type="datetime-local" value="' + esc(p.until || '') + '" onchange="' + setter + '\'until\',this.value)"></div></div>';
+}
+function pick(k, a) { var p = S.pick[k] = S.pick[k] || {}; p.action = a; p.preset = false; if (p.pkgs === undefined) p.pkgs = ''; render(); }
+function setp(k, f, v, re) { var p = S.pick[k] = S.pick[k] || {}; p[f] = v; p.preset = false; if (re) render(); }
+function closeSet(t, f, v, re) { var c = S.close[t] = S.close[t] || {}; c[f] = v; if (re) render(); }
+function photo(k, input) {
+  var f = input.files && input.files[0]; if (!f) return;
+  var img = new Image(), url = URL.createObjectURL(f);
+  img.onload = function () {
+    var m = 1280, w = img.width, h = img.height, r = Math.min(1, m / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * r); c.height = Math.round(h * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    setp(k, 'photo', c.toDataURL('image/jpeg', 0.7), 1); URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+function needWho() { if (!S.who) { toast('Choose your name at the top first', true); $('who').focus(); return true; } return false; }
+function checkin(trip) {
+  if (needWho() || !confirm('The vehicle is standing at the ' + S.hub + ' hub now?')) return;
+  api('rhApiCheckin', [S.hub, trip, S.who], function (m) { toast(m); load(true); });
+}
+function submit(trip) {
+  if (needWho()) return;
+  var v = S.data.vehicles.filter(function (x) { return x.trip === trip; })[0], c = S.close[trip] || {};
+  for (var i = 0; i < v.lrs.length; i++) { var p = S.pick[trip + '|' + v.lrs[i].lr] || {}; if ((p.action === 'Offloaded here' || p.action === 'Partly offloaded') && p.short && !p.photo) { toast('LR ' + v.lrs[i].lr + ': add a photo of the shortage / damage', true); return; }
+    if (p.action === 'Partly offloaded' && !(Number(p.pkgs) > 0 && (!v.lrs[i].pkgs || Number(p.pkgs) < Number(v.lrs[i].pkgs)))) { toast('LR ' + v.lrs[i].lr + ': partly offloaded — type the packages left here (less than ' + v.lrs[i].pkgs + ')', true); return; } }
+  var lrs = v.lrs.map(function (l) { var p = S.pick[trip + '|' + l.lr] || {}; return { lr: l.lr, action: p.action, pkgs: p.pkgs, short: !!p.short, photo: p.photo || '', reason: p.reason || '', until: p.until || '' }; });
+  busy(true); toast('Saving…');
+  api('rhApiSubmit', [{ hub: S.hub, trip: trip, who: S.who, lrs: lrs, closing: { status: c.status || '', reason: c.reason || '', until: c.until || '', note: c.note || '', next: c.next || '' } }],
+    function (m) { toast(m); busy(false); load(true); });
+}
+function driverLink(trip, mob) {
+  if (needWho()) return;
+  var m = mob; if (!m || m.length !== 10) { m = prompt('Driver mobile (10 digits)', mob || ''); if (!m) return; }
+  api('rhApiDriverLink', [trip, S.who, m], function (r) { if (r.sent) toast('Link sent to the driver'); else window.open(r.wa, '_blank'); });
+}
+
+/* ======================================================================== STOCK */
+function stockHtml() {
+  var st = S.data.stock;
+  if (!st.length) return '<div class="empty">Nothing in Rewari stock.</div>';
+  return st.map(function (s) {
+    var k = 'S|' + s.lr, f = S.pick[k] || {};
+    var h = '<div class="card' + (s.flag ? ' in' : '') + '"><div style="display:flex;justify-content:space-between;gap:8px"><div class="veh" style="font-size:17px">' + esc(s.lr) + '</div><span class="chip ' + (s.age >= 24 ? 'red' : 'amber') + '">' + Math.floor(s.age) + ' h in stock</span></div>';
+    h += '<div class="meta">' + esc(s.party) + '<br>' + esc(s.consignee) + ' → <b>' + esc(s.dest) + '</b> · ' + (s.pkgs || '—') + ' pkgs · ' + (s.kg || '—') + ' kg</div>';
+    h += '<div class="meta">Came on ' + esc(s.veh) + ' · offloaded ' + esc(s.since) + (s.ewb ? ' · EWB ' + esc(s.ewb) + ' till ' + esc(s.ewbTill) : '') + '</div>';
+    if (s.flag) h += '<div class="flag">⚠ ' + esc(s.flag) + '</div>';
+    if (s.held) {
+      h += '<div class="flag">On hold · ' + esc(s.reason) + '</div><button class="btn small" onclick="release(\'' + jq(s.lr) + '\')">Release hold — ready to load</button>';
+    } else if (!s.onward) {
+      h += '<div class="more"><div><div class="lbl">Delivery vehicle no.</div><input type="text" placeholder="HR55AB1234" value="' + esc(f.veh || '') + '" oninput="setp(\'' + jq(k) + '\',\'veh\',this.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\'))"></div>' +
+        '<div><div class="lbl">Own / market</div><div class="yn"><button class="' + (f.kind !== 'Market' ? 'on' : '') + '" onclick="setp(\'' + jq(k) + '\',\'kind\',\'Own\',1)">Own</button><button class="' + (f.kind === 'Market' ? 'on' : '') + '" onclick="setp(\'' + jq(k) + '\',\'kind\',\'Market\',1)">Market</button></div></div>' +
+        '<div><div class="lbl">Driver mobile</div><input type="tel" inputmode="numeric" value="' + esc(f.mob || '') + '" oninput="setp(\'' + jq(k) + '\',\'mob\',this.value)"></div>' +
+        '<label style="display:flex;gap:10px;align-items:center;font-weight:bold"><input type="checkbox" style="width:22px;height:22px" ' + (f.partB ? 'checked' : '') + ' onchange="setp(\'' + jq(k) + '\',\'partB\',this.checked)"> E-way bill Part B updated to this vehicle</label></div>' +
+        '<button class="btn small" onclick="onward(\'' + jq(s.lr) + '\')">Loaded on delivery vehicle</button>';
+    } else {
+      h += '<div class="meta"><span class="chip green">Loaded on ' + esc(s.onward) + ' · ' + esc(s.loadedAt) + '</span> ' + esc(s.partB) + '</div>' +
+        '<div class="more"><div class="lbl">Delivered at (blank = now)</div><input type="datetime-local" onchange="setp(\'' + jq(k) + '\',\'at\',this.value)"></div>' +
+        '<button class="btn small" onclick="delivered(\'' + jq(s.lr) + '\')">Delivered</button>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+function release(lr) { if (needWho()) return; busy(true); api('rhApiReleaseHold', [lr, S.who], function (m) { toast(m); busy(false); load(true); }); }
+function onward(lr) {
+  if (needWho()) return; var f = S.pick['S|' + lr] || {};
+  busy(true); api('rhApiOnward', [{ lr: lr, who: S.who, vehicle: f.veh || '', kind: f.kind || 'Own', driver: f.mob || '', partB: !!f.partB }], function (m) { toast(m); busy(false); load(true); });
+}
+function delivered(lr) {
+  if (needWho() || !confirm('LR ' + lr + ' delivered to the consignee?')) return; var f = S.pick['S|' + lr] || {};
+  busy(true); api('rhApiDelivered', [lr, S.who, f.at || ''], function (m) { toast(m); busy(false); load(true); });
+}
+
+/* ======================================================================== HALT CARDS */
+function haltHtml() {
+  var hs = S.data.halts;
+  if (!hs.length) return '<div class="empty">No vehicle standing 12 h+ after Rewari.</div>';
+  return hs.map(function (c) {
+    var k = 'H|' + c.id, f = S.pick[k] || { status: c.card === 'ANSWERED' ? c.status : '' };
+    var h = '<div class="card' + (c.card === 'OPEN' ? ' in' : '') + '"><div style="display:flex;justify-content:space-between;gap:8px"><div class="veh">' + esc(c.veh) + '</div><span class="chip ' + (c.card === 'OPEN' ? 'red' : 'green') + '">' + (c.card === 'OPEN' ? 'Open' : 'Answered') + '</span></div>';
+    h += '<div class="meta">' + esc(c.place) + '<br>Standing since ' + esc(c.since) + ' · <b>' + (c.hours || 0) + ' h</b>' + (c.km !== '' ? ' · ' + c.km + ' km from consignee' : '') + '</div>';
+    if (c.card === 'ANSWERED') h += '<div class="meta">Now: <b>' + esc(c.status) + '</b> · check again ' + esc(c.again) + '</div>';
+    if (c.driverSaid) h += '<div class="more"><div class="lbl">Driver said · ' + esc(c.driverAt) + '</div><div><b>' + esc(c.driverSaid) + '</b>' + (c.driverReason ? ' · ' + esc(c.driverReason) : '') + '</div>' +
+      (c.voice ? '<a href="' + esc(c.voice) + '" target="_blank">▶ Voice note</a>' : '') + (c.photo ? ' &nbsp; <a href="' + esc(c.photo) + '" target="_blank">POD photo</a>' : '') + '</div>';
+    if (c.flag) h += '<div class="flag">⚠ ' + esc(c.flag) + '</div>';
+    h += '<div class="seg c4" style="margin-top:10px">' + BOOT.halt.map(function (o) {
+      return '<button class="' + (f.status === o ? 'on' : '') + '" onclick="setp(\'' + jq(k) + '\',\'status\',\'' + jq(o) + '\',1)">' + esc(o) + '</button>'; }).join('') + '</div>';
+    if (f.status === 'Breakdown') h += '<div class="more"><div class="lbl">Expected fix time</div><input type="datetime-local" onchange="setp(\'' + jq(k) + '\',\'fix\',this.value)"></div>';
+    h += '<div class="more"><div class="lbl">Note' + (f.status === 'Other' ? ' (needed)' : ' (optional)') + '</div><input type="text" value="' + esc(f.note || '') + '" oninput="setp(\'' + jq(k) + '\',\'note\',this.value)"></div>';
+    if (/at customer/i.test(f.status)) h += '<div class="meta">Detention clock starts from the standing time. The client gets the arrival mail on their trail.</div>';
+    if (/^delivered|^unloaded/i.test(f.status)) h += '<div class="meta">The client gets the unloaded mail on their trail.' + (/return load/i.test(f.status) ? ' The vehicle goes on the Available for load · NCR list.' : '') + '</div>';
+    h += '<button class="btn small" ' + (f.status ? '' : 'disabled') + ' onclick="halt(\'' + jq(c.id) + '\')">Save</button>';
+    h += '<button class="btn ghost small" onclick="driverLink(\'' + jq(c.trip) + '\',\'\')">Ask the driver (WhatsApp link)</button>';
+    return h + '</div>';
+  }).join('');
+}
+function halt(id) {
+  if (needWho()) return; var f = S.pick['H|' + id] || {};
+  busy(true); api('rhApiHalt', [{ id: id, who: S.who, status: f.status, note: f.note || '', fixAt: f.fix || '' }], function (m) { toast(m); busy(false); load(true); });
+}
+
+/* ---------- install as an app (website page only): Android Chrome shows "Install"; iPhone: Share → Add to Home Screen */
+var _inst = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); _inst = e; if (BOOT.pin && SESS) $('inst').style.display = ''; });
+function install() { if (!_inst) { toast('Chrome menu ⋮ → Install app (iPhone: Share → Add to Home Screen)'); return; } _inst.prompt(); _inst.userChoice.then(function () { $('inst').style.display = 'none'; _inst = null; }); }
+if (!GAS && 'serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+
+bootUp();   // last line: every function and constant above is defined before the first render

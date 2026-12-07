@@ -1,0 +1,3793 @@
+{
+"source": "DRIVERS_DETAIL_20.11.2026.xlsx (fleet office)",
+"made": "2026-12-04",
+"sold": [
+"RJ14GH1277"
+],
+"rows": [
+{
+"veh": "DL1M9050",
+"type": "L/TEMPO",
+"driver": "",
+"mobile": "",
+"since": "",
+"current": true
+},
+{
+"veh": "DL1M9243",
+"type": "L/TEMPO",
+"driver": "Sajid",
+"mobile": "9828992746",
+"since": "2025-10-08",
+"current": true
+},
+{
+"veh": "HR47D0377",
+"type": "TRALA",
+"driver": "Sukhveer",
+"mobile": "9354287659",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "HR47D2152",
+"type": "TEMPO",
+"driver": "Md.Majid Hwari",
+"mobile": "9599059011",
+"since": "2024-08-31",
+"current": true
+},
+{
+"veh": "HR47D5577",
+"type": "TRALA",
+"driver": "Sundar Jeet Singh",
+"mobile": "9559310699",
+"since": "2026-03-13",
+"current": true
+},
+{
+"veh": "HR47D5677",
+"type": "TRALA",
+"driver": "Shailendra Kumar",
+"mobile": "7300606068",
+"since": "2026-09-30",
+"current": true
+},
+{
+"veh": "HR47D6777",
+"type": "TANKER",
+"driver": "Vikram Singh",
+"mobile": "9729483030",
+"since": "2024-07-01",
+"current": true
+},
+{
+"veh": "HR47D7477",
+"type": "TRALA",
+"driver": "Aslam",
+"mobile": "8708484550",
+"since": "2026-11-14",
+"current": true
+},
+{
+"veh": "HR47D7740",
+"type": "TRALA",
+"driver": "Waris",
+"mobile": "7665237605",
+"since": "2026-08-20",
+"current": true
+},
+{
+"veh": "HR47D8073",
+"type": "TRALA",
+"driver": "Dheeraj Kumar",
+"mobile": "7718948073",
+"since": "2026-02-15",
+"current": true
+},
+{
+"veh": "HR47D8307",
+"type": "TRALA",
+"driver": "Dushyantpal",
+"mobile": "8954926347",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "HR47D8577",
+"type": "TRALA",
+"driver": "Pappu Singh",
+"mobile": "7425941077",
+"since": "2024-07-30",
+"current": true
+},
+{
+"veh": "HR47D9877",
+"type": "TRALA",
+"driver": "Talim Khan",
+"mobile": "9337941273",
+"since": "2026-08-01",
+"current": true
+},
+{
+"veh": "HR47E4271",
+"type": "L/PICKUP",
+"driver": "Neelesh Yadav",
+"mobile": "7297042077",
+"since": "2026-06-21",
+"current": true
+},
+{
+"veh": "HR47E7977",
+"type": "L/TEMPO",
+"driver": "Ramjeet",
+"mobile": "9911281033",
+"since": "2026-08-01",
+"current": true
+},
+{
+"veh": "HR47E8277",
+"type": "L/TEMPO",
+"driver": "Aslam",
+"mobile": "9772276215",
+"since": "2026-04-29",
+"current": true
+},
+{
+"veh": "HR47E9677",
+"type": "L/TEMPO",
+"driver": "Samaydeen",
+"mobile": "8955355835",
+"since": "2026-03-06",
+"current": true
+},
+{
+"veh": "HR47F0177",
+"type": "TEMPO",
+"driver": "Isup Khan",
+"mobile": "7820828246",
+"since": "2026-07-04",
+"current": true
+},
+{
+"veh": "HR47F0277",
+"type": "TEMPO",
+"driver": "Rajeev Pal",
+"mobile": "9118393802",
+"since": "2026-04-07",
+"current": true
+},
+{
+"veh": "HR47F0577",
+"type": "TEMPO",
+"driver": "Ajruddin",
+"mobile": "7737353549",
+"since": "2026-09-06",
+"current": true
+},
+{
+"veh": "HR47F0877",
+"type": "TEMPO",
+"driver": "Anuj Kumar",
+"mobile": "9267946242",
+"since": "2026-10-28",
+"current": true
+},
+{
+"veh": "HR47F1211",
+"type": "TEMPO",
+"driver": "Dharmendra Kumar",
+"mobile": "8788138314",
+"since": "2026-08-07",
+"current": true
+},
+{
+"veh": "HR47F1492",
+"type": "TEMPO",
+"driver": "Ikbal Khan",
+"mobile": "8955119636",
+"since": "2026-07-12",
+"current": true
+},
+{
+"veh": "HR47F1845",
+"type": "TEMPO",
+"driver": "Shani",
+"mobile": "7275721739",
+"since": "2026-07-05",
+"current": true
+},
+{
+"veh": "HR47F2677",
+"type": "TEMPO",
+"driver": "Rajesh",
+"mobile": "8375033564",
+"since": "2026-10-01",
+"current": true
+},
+{
+"veh": "HR47F4515",
+"type": "TEMPO",
+"driver": "Vikash Pandey",
+"mobile": "7393932974",
+"since": "2026-11-19",
+"current": true
+},
+{
+"veh": "HR47F7720",
+"type": "TEMPO",
+"driver": "Mohammad Yahiya",
+"mobile": "8002424087",
+"since": "2026-10-02",
+"current": true
+},
+{
+"veh": "HR47F7721",
+"type": "TEMPO",
+"driver": "Saddeek Khan",
+"mobile": "9587649086",
+"since": "2026-06-18",
+"current": true
+},
+{
+"veh": "HR47F7722",
+"type": "TEMPO",
+"driver": "Shailendra Pal",
+"mobile": "7880336928",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "HR47F7723",
+"type": "TEMPO",
+"driver": "Dilip Kumar",
+"mobile": "9569948960",
+"since": "2026-10-25",
+"current": true
+},
+{
+"veh": "HR47F7724",
+"type": "TEMPO",
+"driver": "Nisar Ahmad",
+"mobile": "9324801144",
+"since": "2026-09-06",
+"current": true
+},
+{
+"veh": "HR47F7762",
+"type": "TEMPO",
+"driver": "Kallu Khan",
+"mobile": "9571302313",
+"since": "2026-07-12",
+"current": true
+},
+{
+"veh": "HR47F7768",
+"type": "TEMPO",
+"driver": "Shyamu Pal",
+"mobile": "9208261464",
+"since": "2026-10-26",
+"current": true
+},
+{
+"veh": "HR47F7792",
+"type": "TEMPO",
+"driver": "Shailendra Kumar",
+"mobile": "8009270124",
+"since": "2026-08-07",
+"current": true
+},
+{
+"veh": "HR47F7796",
+"type": "TEMPO",
+"driver": "Mohit Pal",
+"mobile": "9915014216",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "HR47F7797",
+"type": "TEMPO",
+"driver": "Mohd Yakub",
+"mobile": "9172169222",
+"since": "2026-02-01",
+"current": true
+},
+{
+"veh": "HR47G2777",
+"type": "XL",
+"driver": "Rahul",
+"mobile": "8529883240",
+"since": "2026-09-13",
+"current": true
+},
+{
+"veh": "HR47G3877",
+"type": "XL",
+"driver": "Akram Ali",
+"mobile": "9125374494",
+"since": "2025-10-12",
+"current": true
+},
+{
+"veh": "HR47G4777",
+"type": "XL",
+"driver": "Sunil Kumar",
+"mobile": "8003559305",
+"since": "2026-11-14",
+"current": true
+},
+{
+"veh": "HR47G5377",
+"type": "XL",
+"driver": "Asam",
+"mobile": "7830105483",
+"since": "2026-11-15",
+"current": true
+},
+{
+"veh": "HR47G6077",
+"type": "XL",
+"driver": "Mohd Yaseen",
+"mobile": "9323111144",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "HR47G6957",
+"type": "CHAMP",
+"driver": "",
+"mobile": "",
+"since": "",
+"current": true
+},
+{
+"veh": "HR47G9677",
+"type": "TEMPO",
+"driver": "Rahul Pal",
+"mobile": "8090807266",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "HR47G9777",
+"type": "TEMPO",
+"driver": "Anil Kumar",
+"mobile": "8689080741",
+"since": "2026-09-13",
+"current": true
+},
+{
+"veh": "HR47H0277",
+"type": "NEW CNG 24FT",
+"driver": "Pradyumn Kumar Mishra",
+"mobile": "8750175710",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "HR47H0377",
+"type": "NEW CNG 24FT",
+"driver": "Krishan Kumar",
+"mobile": "8797528174",
+"since": "2026-10-22",
+"current": true
+},
+{
+"veh": "HR47H0577",
+"type": "NEW CNG 24FT",
+"driver": "Kamlesh Kumar",
+"mobile": "9452985947",
+"since": "2026-06-04",
+"current": true
+},
+{
+"veh": "HR47H0977",
+"type": "NEW CNG 24FT",
+"driver": "Jay Lal Mahto",
+"mobile": "9582280445",
+"since": "2026-06-22",
+"current": true
+},
+{
+"veh": "HR47H1077",
+"type": "NEW CNG 24FT",
+"driver": "Saddam Hussan",
+"mobile": "9323111166",
+"since": "2026-09-19",
+"current": true
+},
+{
+"veh": "HR47H1377",
+"type": "NEW CNG 24FT",
+"driver": "Mohammad Qasim",
+"mobile": "9699551144",
+"since": "2026-11-11",
+"current": true
+},
+{
+"veh": "HR47H1577",
+"type": "NEW CNG 24FT",
+"driver": "Sajid",
+"mobile": "8440933956",
+"since": "2026-10-18",
+"current": true
+},
+{
+"veh": "HR47H1777",
+"type": "NEW CNG 24FT",
+"driver": "Bhupendra Kumar Saini",
+"mobile": "9024500960",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "HR47H1877",
+"type": "NEW CNG 24FT",
+"driver": "Roop Lal",
+"mobile": "8853125426",
+"since": "2026-07-04",
+"current": true
+},
+{
+"veh": "HR47H2077",
+"type": "NEW CNG 24FT",
+"driver": "Sooraj",
+"mobile": "7304802362",
+"since": "2026-04-19",
+"current": true
+},
+{
+"veh": "HR47H2277",
+"type": "NEW CNG 24FT",
+"driver": "Rabin",
+"mobile": "8426069610",
+"since": "2026-05-08",
+"current": true
+},
+{
+"veh": "HR47H2377",
+"type": "NEW CNG 24FT",
+"driver": "Ram Komal",
+"mobile": "9628477715",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "HR47H2477",
+"type": "NEW CNG 24FT",
+"driver": "Dhirendra Kumar",
+"mobile": "7607687237",
+"since": "2026-09-04",
+"current": true
+},
+{
+"veh": "HR47H2577",
+"type": "NEW CNG 24FT",
+"driver": "Sachin Prajapati",
+"mobile": "6350394495",
+"since": "2026-03-30",
+"current": true
+},
+{
+"veh": "HR47H2777",
+"type": "NEW CNG 24FT",
+"driver": "Mohd Muslim",
+"mobile": "8887434161",
+"since": "2026-09-08",
+"current": true
+},
+{
+"veh": "HR47H6777",
+"type": "TANKER",
+"driver": "",
+"mobile": "",
+"since": "",
+"current": true
+},
+{
+"veh": "HR47H7977",
+"type": "NEW CNG 22FT",
+"driver": "Akhilesh Kumar S\\O Ram Ladaite",
+"mobile": "9621589465",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "HR47H8077",
+"type": "NEW CNG 22FT",
+"driver": "Munfed Khan",
+"mobile": "8824751414",
+"since": "2026-08-11",
+"current": true
+},
+{
+"veh": "HR47H8277",
+"type": "NEW CNG 22FT",
+"driver": "Ajay Kumar",
+"mobile": "6204389394",
+"since": "2026-07-24",
+"current": true
+},
+{
+"veh": "HR47H8577",
+"type": "NEW CNG 22FT",
+"driver": "Ajad Khan",
+"mobile": "8239385124",
+"since": "2026-11-11",
+"current": true
+},
+{
+"veh": "HR47H9077",
+"type": "NEW CNG 22FT",
+"driver": "Akhilesh Kumar",
+"mobile": "9795375754",
+"since": "2026-08-01",
+"current": true
+},
+{
+"veh": "RJ14GH1277",
+"type": "XXL",
+"driver": "Mool Chand Gotam",
+"mobile": "7571809716",
+"since": "2024-03-21",
+"current": true
+},
+{
+"veh": "RJ14GJ8977",
+"type": "XXXL CNG",
+"driver": "Abhishek Singh",
+"mobile": "8860434327",
+"since": "2026-10-31",
+"current": true
+},
+{
+"veh": "RJ14GJ9777",
+"type": "XXXL",
+"driver": "Sudhir Paswan",
+"mobile": "8104875275",
+"since": "2024-06-30",
+"current": true
+},
+{
+"veh": "RJ14GJ9877",
+"type": "XXXL",
+"driver": "Mukesh Chand",
+"mobile": "9636927660",
+"since": "2026-03-13",
+"current": true
+},
+{
+"veh": "RJ14GJ9977",
+"type": "XXXL",
+"driver": "Unnas",
+"mobile": "8058021148",
+"since": "2026-07-17",
+"current": true
+},
+{
+"veh": "RJ14GK0277",
+"type": "XXXL",
+"driver": "Yadram",
+"mobile": "8958714026",
+"since": "2026-10-18",
+"current": true
+},
+{
+"veh": "RJ14GK0477",
+"type": "XXXL",
+"driver": "Dataram",
+"mobile": "8401590271",
+"since": "2026-06-08",
+"current": true
+},
+{
+"veh": "RJ14GK0577",
+"type": "XXXL",
+"driver": "Sabir Khan",
+"mobile": "7357640076",
+"since": "2026-10-20",
+"current": true
+},
+{
+"veh": "RJ14GK0677",
+"type": "XXXL",
+"driver": "Jamshed Khan",
+"mobile": "9372217371",
+"since": "2024-07-13",
+"current": true
+},
+{
+"veh": "RJ14GK0977",
+"type": "XXXL",
+"driver": "Shyam Sundar",
+"mobile": "8619780325",
+"since": "2024-04-19",
+"current": true
+},
+{
+"veh": "RJ14GK1077",
+"type": "XXXL",
+"driver": "Vishnu",
+"mobile": "8941947573",
+"since": "2026-10-11",
+"current": true
+},
+{
+"veh": "RJ14GK1177",
+"type": "XXXL",
+"driver": "Rahul Khan",
+"mobile": "8882635116",
+"since": "2026-03-24",
+"current": true
+},
+{
+"veh": "RJ14GK1277",
+"type": "XXXL",
+"driver": "Amaruddin Khan",
+"mobile": "9982508533",
+"since": "2026-11-20",
+"current": true
+},
+{
+"veh": "RJ14GK1377",
+"type": "XXXL",
+"driver": "Jamshed Khan",
+"mobile": "9372217371",
+"since": "2026-11-20",
+"current": true
+},
+{
+"veh": "RJ14GK1477",
+"type": "XXXL",
+"driver": "Vijay Kumar",
+"mobile": "9568913660",
+"since": "2025-09-03",
+"current": true
+},
+{
+"veh": "RJ14GK1577",
+"type": "XXXL",
+"driver": "Munfid Khan",
+"mobile": "9783919191",
+"since": "2026-11-08",
+"current": true
+},
+{
+"veh": "RJ14GK1677",
+"type": "XXXL",
+"driver": "Pappu",
+"mobile": "8958124084",
+"since": "2026-11-08",
+"current": true
+},
+{
+"veh": "RJ14GK1777",
+"type": "XXXL",
+"driver": "Kiran Kumar",
+"mobile": "7404957608",
+"since": "2024-09-10",
+"current": true
+},
+{
+"veh": "RJ14GK1877",
+"type": "XXXL",
+"driver": "Imran Khan",
+"mobile": "7877546260",
+"since": "2026-11-08",
+"current": true
+},
+{
+"veh": "RJ14GK1977",
+"type": "XXXL",
+"driver": "Musarraf",
+"mobile": "9992890263",
+"since": "2026-10-01",
+"current": true
+},
+{
+"veh": "RJ14GK2577",
+"type": "XXXL",
+"driver": "Sold",
+"mobile": "8529275773",
+"since": "2026-09-01",
+"current": true
+},
+{
+"veh": "RJ14GK2677",
+"type": "XXXL",
+"driver": "Sold",
+"mobile": "9758651216",
+"since": "2026-05-15",
+"current": true
+},
+{
+"veh": "RJ14GK2877",
+"type": "XXXL",
+"driver": "Chandrika",
+"mobile": "9911023175",
+"since": "2026-02-11",
+"current": true
+},
+{
+"veh": "RJ14GK2977",
+"type": "XXXL",
+"driver": "Chandra Bali",
+"mobile": "9664221374",
+"since": "2026-06-29",
+"current": true
+},
+{
+"veh": "RJ14GK3077",
+"type": "XXXL",
+"driver": "Jang Bahadur",
+"mobile": "9925196806",
+"since": "2025-12-11",
+"current": true
+},
+{
+"veh": "RJ14GK3177",
+"type": "XXXL",
+"driver": "Rahul",
+"mobile": "9680674310",
+"since": "2026-03-23",
+"current": true
+},
+{
+"veh": "RJ14GK3277",
+"type": "XXXL",
+"driver": "Mohd Sattar",
+"mobile": "9529104377",
+"since": "2026-10-04",
+"current": true
+},
+{
+"veh": "RJ14GK3377",
+"type": "XXXL CNG",
+"driver": "Farukh",
+"mobile": "9053708077",
+"since": "2024-07-19",
+"current": true
+},
+{
+"veh": "RJ14GK3477",
+"type": "XXXL",
+"driver": "Deegamber Singh",
+"mobile": "9461617796",
+"since": "2026-05-20",
+"current": true
+},
+{
+"veh": "RJ14GK3577",
+"type": "XXXL",
+"driver": "Sabir Khan",
+"mobile": "7357640076",
+"since": "2024-09-07",
+"current": true
+},
+{
+"veh": "RJ14GK3777",
+"type": "XXXL",
+"driver": "Abhay Tiwari",
+"mobile": "8890284477",
+"since": "2026-10-03",
+"current": true
+},
+{
+"veh": "RJ14GK3877",
+"type": "XXXL",
+"driver": "Mohaqmmad Tarif Husen",
+"mobile": "7849929738",
+"since": "2026-10-26",
+"current": true
+},
+{
+"veh": "RJ14GK3977",
+"type": "XXXL",
+"driver": "Umesh Kumar Tiwari",
+"mobile": "7726861843",
+"since": "2026-09-07",
+"current": true
+},
+{
+"veh": "RJ14GK4077",
+"type": "XXXL",
+"driver": "Abbas",
+"mobile": "9024134583",
+"since": "2026-10-05",
+"current": true
+},
+{
+"veh": "RJ14GK4177",
+"type": "XXXL",
+"driver": "Atendr Kumar",
+"mobile": "9216153477",
+"since": "2026-07-28",
+"current": true
+},
+{
+"veh": "RJ14GK4277",
+"type": "XXXL CNG",
+"driver": "Banti Kumar",
+"mobile": "7302452941",
+"since": "2026-10-09",
+"current": true
+},
+{
+"veh": "RJ14GK4377",
+"type": "XXXL",
+"driver": "Sapat",
+"mobile": "8094828215",
+"since": "2026-09-12",
+"current": true
+},
+{
+"veh": "RJ14GK4577",
+"type": "XXXL",
+"driver": "Mausam Khan",
+"mobile": "8890835533",
+"since": "2026-11-04",
+"current": true
+},
+{
+"veh": "RJ14GK4677",
+"type": "XXXL",
+"driver": "Nasir",
+"mobile": "8607665724",
+"since": "2026-10-28",
+"current": true
+},
+{
+"veh": "RJ14GK4877",
+"type": "XXXL",
+"driver": "Umesh Chander Patel",
+"mobile": "9588872523",
+"since": "2026-08-18",
+"current": true
+},
+{
+"veh": "RJ14GK5077",
+"type": "XXXL CNG",
+"driver": "Dev Mani Verma",
+"mobile": "7388788195",
+"since": "2026-06-07",
+"current": true
+},
+{
+"veh": "RJ14GK5177",
+"type": "XXXL",
+"driver": "Anil Kumar Patel",
+"mobile": "8303541796",
+"since": "2026-09-07",
+"current": true
+},
+{
+"veh": "RJ14GK5277",
+"type": "XXXL",
+"driver": "Jaheer Ahamad",
+"mobile": "7838424181",
+"since": "2026-02-01",
+"current": true
+},
+{
+"veh": "RJ14GK5377",
+"type": "XXXL CNG",
+"driver": "Ganga Ram",
+"mobile": "8290347503",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GK5477",
+"type": "XXXL CNG",
+"driver": "Mahesh Ku Shukla",
+"mobile": "9161549016",
+"since": "2026-10-04",
+"current": true
+},
+{
+"veh": "RJ14GK5577",
+"type": "XXXL CNG",
+"driver": "Dev Mani Verma",
+"mobile": "7388788195",
+"since": "2026-10-02",
+"current": true
+},
+{
+"veh": "RJ14GK5677",
+"type": "XXXL",
+"driver": "Khurseed",
+"mobile": "6305507235",
+"since": "2026-11-16",
+"current": true
+},
+{
+"veh": "RJ14GK5777",
+"type": "XXXL",
+"driver": "Banke Bihari",
+"mobile": "8191995401",
+"since": "2026-10-05",
+"current": true
+},
+{
+"veh": "RJ14GK5877",
+"type": "XXXL",
+"driver": "Ismail",
+"mobile": "7988997678",
+"since": "2026-10-25",
+"current": true
+},
+{
+"veh": "RJ14GK5977",
+"type": "XXXL",
+"driver": "Satveer Singh",
+"mobile": "9828633277",
+"since": "2026-05-19",
+"current": true
+},
+{
+"veh": "RJ14GK6077",
+"type": "XXXL",
+"driver": "Rajender Paswan",
+"mobile": "8448765277",
+"since": "2026-05-18",
+"current": true
+},
+{
+"veh": "RJ14GK6277",
+"type": "XL",
+"driver": "Sanjay",
+"mobile": "9152291384",
+"since": "2026-05-20",
+"current": true
+},
+{
+"veh": "RJ14GK6377",
+"type": "XL CNG",
+"driver": "Rajesh Kumar Yadav",
+"mobile": "9619150745",
+"since": "2024-07-03",
+"current": true
+},
+{
+"veh": "RJ14GK6477",
+"type": "XL",
+"driver": "Gulam Rab",
+"mobile": "9326110496",
+"since": "2026-04-23",
+"current": true
+},
+{
+"veh": "RJ14GK6577",
+"type": "XL",
+"driver": "Paras Nath",
+"mobile": "9024659868",
+"since": "2026-04-01",
+"current": true
+},
+{
+"veh": "RJ14GK6677",
+"type": "XL CNG",
+"driver": "Mohd Ibrahim",
+"mobile": "9967368033",
+"since": "2026-06-13",
+"current": true
+},
+{
+"veh": "RJ14GK6777",
+"type": "XL",
+"driver": "Siraj",
+"mobile": "7268987306",
+"since": "2026-10-01",
+"current": true
+},
+{
+"veh": "RJ14GK6877",
+"type": "XL",
+"driver": "Rahul Yadav",
+"mobile": "7317829784",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GK6977",
+"type": "XL",
+"driver": "Jamshed",
+"mobile": "8307997634",
+"since": "2026-04-07",
+"current": true
+},
+{
+"veh": "RJ14GK7077",
+"type": "XL",
+"driver": "Md Shahban Ali",
+"mobile": "7376475465",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GK7177",
+"type": "XL",
+"driver": "Radhey Shyam",
+"mobile": "8690828077",
+"since": "2026-03-08",
+"current": true
+},
+{
+"veh": "RJ14GK7277",
+"type": "XXXL",
+"driver": "Hakmuddin",
+"mobile": "9813742073",
+"since": "2026-11-07",
+"current": true
+},
+{
+"veh": "RJ14GK7377",
+"type": "XL",
+"driver": "Sahjad",
+"mobile": "8264507337",
+"since": "2026-08-02",
+"current": true
+},
+{
+"veh": "RJ14GK7477",
+"type": "XL",
+"driver": "Mo Vazeer",
+"mobile": "7897359286",
+"since": "2026-08-26",
+"current": true
+},
+{
+"veh": "RJ14GK7577",
+"type": "XL CNG",
+"driver": "Rahul Panday",
+"mobile": "9517063302",
+"since": "2026-09-20",
+"current": true
+},
+{
+"veh": "RJ14GK7677",
+"type": "XL",
+"driver": "Suneel Kumar",
+"mobile": "9935408378",
+"since": "2024-08-07",
+"current": true
+},
+{
+"veh": "RJ14GK7877",
+"type": "XL",
+"driver": "Pradip Kumar",
+"mobile": "9251241144",
+"since": "2026-09-07",
+"current": true
+},
+{
+"veh": "RJ14GK7977",
+"type": "XL",
+"driver": "Vishun",
+"mobile": "8175875300",
+"since": "2026-10-02",
+"current": true
+},
+{
+"veh": "RJ14GK8077",
+"type": "M",
+"driver": "Meraj Ahmad",
+"mobile": "9129867507",
+"since": "2026-06-06",
+"current": true
+},
+{
+"veh": "RJ14GK8177",
+"type": "XL",
+"driver": "Wasim Khan",
+"mobile": "7838143477",
+"since": "2025-12-10",
+"current": true
+},
+{
+"veh": "RJ14GK8277",
+"type": "XL",
+"driver": "Mohd Asad",
+"mobile": "9277001144",
+"since": "2026-10-27",
+"current": true
+},
+{
+"veh": "RJ14GK8477",
+"type": "XL CNG",
+"driver": "Shahban",
+"mobile": "6390142524",
+"since": "2026-09-10",
+"current": true
+},
+{
+"veh": "RJ14GK8577",
+"type": "XL",
+"driver": "Prem Chand Choudhary",
+"mobile": "7571004111",
+"since": "2026-08-16",
+"current": true
+},
+{
+"veh": "RJ14GK8677",
+"type": "XL CNG",
+"driver": "Dilip Kumar",
+"mobile": "8879443943",
+"since": "2024-08-26",
+"current": true
+},
+{
+"veh": "RJ14GK8777",
+"type": "XL",
+"driver": "Dharmendra",
+"mobile": "9616957194",
+"since": "2026-09-25",
+"current": true
+},
+{
+"veh": "RJ14GK8877",
+"type": "XL",
+"driver": "Ram Jeet Yadav",
+"mobile": "9919991588",
+"since": "2026-10-24",
+"current": true
+},
+{
+"veh": "RJ14GK8977",
+"type": "XL",
+"driver": "Akke",
+"mobile": "7233811977",
+"since": "2026-01-09",
+"current": true
+},
+{
+"veh": "RJ14GK9077",
+"type": "XL",
+"driver": "Toufik",
+"mobile": "9672822674",
+"since": "2024-07-18",
+"current": true
+},
+{
+"veh": "RJ14GK9177",
+"type": "XL CNG",
+"driver": "Manoj Kumar",
+"mobile": "6377796064",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GK9277",
+"type": "XL",
+"driver": "Raju",
+"mobile": "8448073877",
+"since": "2026-10-17",
+"current": true
+},
+{
+"veh": "RJ14GK9377",
+"type": "XL CNG",
+"driver": "Sardar Ali",
+"mobile": "9473647275",
+"since": "2024-04-30",
+"current": true
+},
+{
+"veh": "RJ14GK9477",
+"type": "XL",
+"driver": "Rahamat Ali",
+"mobile": "9024179856",
+"since": "2026-10-11",
+"current": true
+},
+{
+"veh": "RJ14GK9577",
+"type": "XL",
+"driver": "Subedar",
+"mobile": "7400483277",
+"since": "2026-05-03",
+"current": true
+},
+{
+"veh": "RJ14GK9677",
+"type": "XL",
+"driver": "Dileep Kumar",
+"mobile": "9648306642",
+"since": "2026-11-16",
+"current": true
+},
+{
+"veh": "RJ14GK9777",
+"type": "XL",
+"driver": "Santosh",
+"mobile": "8929387516",
+"since": "2026-10-16",
+"current": true
+},
+{
+"veh": "RJ14GK9877",
+"type": "XL",
+"driver": "Sahab Deen Khan",
+"mobile": "9352054150",
+"since": "2026-10-12",
+"current": true
+},
+{
+"veh": "RJ14GK9977",
+"type": "XL",
+"driver": "Sukh Dev",
+"mobile": "7048931457",
+"since": "2026-09-13",
+"current": true
+},
+{
+"veh": "RJ14GL0077",
+"type": "XL",
+"driver": "Hakmuddin",
+"mobile": "8053404669",
+"since": "2026-11-19",
+"current": true
+},
+{
+"veh": "RJ14GL0177",
+"type": "XL CNG",
+"driver": "Sushil Kumar Gaur",
+"mobile": "8595019713",
+"since": "2026-09-20",
+"current": true
+},
+{
+"veh": "RJ14GL0277",
+"type": "XL CNG",
+"driver": "Sahjad",
+"mobile": "6376318230",
+"since": "2024-06-01",
+"current": true
+},
+{
+"veh": "RJ14GL0377",
+"type": "XL",
+"driver": "Vidhyadhar",
+"mobile": "8828980632",
+"since": "2026-10-08",
+"current": true
+},
+{
+"veh": "RJ14GL0477",
+"type": "XXXL CNG",
+"driver": "Dhramendra Singh",
+"mobile": "7011633292",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GL0577",
+"type": "XXXL CNG",
+"driver": "Harendra",
+"mobile": "7524884215",
+"since": "2026-07-19",
+"current": true
+},
+{
+"veh": "RJ14GL0677",
+"type": "XXXL CNG",
+"driver": "Dhaniram",
+"mobile": "7523816079",
+"since": "2026-10-18",
+"current": true
+},
+{
+"veh": "RJ14GL0977",
+"type": "XXXL CNG",
+"driver": "Dinesh Sharma",
+"mobile": "9920857768",
+"since": "2026-06-03",
+"current": true
+},
+{
+"veh": "RJ14GL1077",
+"type": "XXXL CNG",
+"driver": "Mo Khalil",
+"mobile": "9079383180",
+"since": "2026-11-07",
+"current": true
+},
+{
+"veh": "RJ14GL1177",
+"type": "XXXL",
+"driver": "Sodan Khan",
+"mobile": "9983213527",
+"since": "2026-11-07",
+"current": true
+},
+{
+"veh": "RJ14GL1277",
+"type": "XXXL CNG",
+"driver": "Dharmendra Singh",
+"mobile": "9461509777",
+"since": "2026-09-22",
+"current": true
+},
+{
+"veh": "RJ14GL1377",
+"type": "XXXL CNG",
+"driver": "Mustapha",
+"mobile": "9970031485",
+"since": "2026-09-26",
+"current": true
+},
+{
+"veh": "RJ14GL1477",
+"type": "XXXL CNG",
+"driver": "Ramanand",
+"mobile": "7238988538",
+"since": "2026-10-11",
+"current": true
+},
+{
+"veh": "RJ14GL1577",
+"type": "XXXL CNG",
+"driver": "Prince",
+"mobile": "6393159597",
+"since": "2026-03-15",
+"current": true
+},
+{
+"veh": "RJ14GL1677",
+"type": "XL CNG ANK",
+"driver": "Richpal Singh",
+"mobile": "9115156296",
+"since": "2026-10-17",
+"current": true
+},
+{
+"veh": "RJ14GL1777",
+"type": "XL",
+"driver": "Dilip Kumar",
+"mobile": "8879443943",
+"since": "2026-07-16",
+"current": true
+},
+{
+"veh": "RJ14GL1877",
+"type": "XL",
+"driver": "Gitesh Yadav",
+"mobile": "9991718386",
+"since": "2026-07-12",
+"current": true
+},
+{
+"veh": "RJ14GL1977",
+"type": "XL",
+"driver": "Abdul Gani",
+"mobile": "9628308165",
+"since": "2026-09-28",
+"current": true
+},
+{
+"veh": "RJ14GL2077",
+"type": "XL",
+"driver": "Dinesh",
+"mobile": "6350068305",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GL2177",
+"type": "XL CNG",
+"driver": "Iliyas",
+"mobile": "9251101144",
+"since": "2026-06-22",
+"current": true
+},
+{
+"veh": "RJ14GL2277",
+"type": "XL",
+"driver": "Pradeep Kumar",
+"mobile": "9284056378",
+"since": "2026-06-19",
+"current": true
+},
+{
+"veh": "RJ14GL2477",
+"type": "XL CNG",
+"driver": "Shani Dev",
+"mobile": "8949499783",
+"since": "2026-09-27",
+"current": true
+},
+{
+"veh": "RJ14GL2577",
+"type": "XL",
+"driver": "Prem Prakash",
+"mobile": "8450986061",
+"since": "2026-06-15",
+"current": true
+},
+{
+"veh": "RJ14GL2677",
+"type": "XL",
+"driver": "Ravi",
+"mobile": "7082679678",
+"since": "2026-04-24",
+"current": true
+},
+{
+"veh": "RJ14GL2777",
+"type": "XL",
+"driver": "Rajesh Kumar Dubey",
+"mobile": "9455507142",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GL2977",
+"type": "XL",
+"driver": "Mohammad Tauseek",
+"mobile": "8423176204",
+"since": "2026-09-20",
+"current": true
+},
+{
+"veh": "RJ14GL3077",
+"type": "XL CNG",
+"driver": "Dimpal",
+"mobile": "9548817424",
+"since": "2026-11-13",
+"current": true
+},
+{
+"veh": "RJ14GL3177",
+"type": "XL",
+"driver": "Ali Ahemad",
+"mobile": "8601606325",
+"since": "2026-05-23",
+"current": true
+},
+{
+"veh": "RJ14GL3277",
+"type": "XL",
+"driver": "Mohammad Tabraj",
+"mobile": "8739054913",
+"since": "2026-10-02",
+"current": true
+},
+{
+"veh": "RJ14GL3377",
+"type": "XL CNG",
+"driver": "Munedra Kumar",
+"mobile": "8744913284",
+"since": "2026-08-29",
+"current": true
+},
+{
+"veh": "RJ14GL3477",
+"type": "XL",
+"driver": "Mohammad Avid Ali",
+"mobile": "8920837435",
+"since": "2026-08-14",
+"current": true
+},
+{
+"veh": "RJ14GL3577",
+"type": "XL CNG",
+"driver": "Ramoutar",
+"mobile": "6397457483",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GL3677",
+"type": "XL CNG",
+"driver": "Krishan Kumar",
+"mobile": "7054443044",
+"since": "2026-07-20",
+"current": true
+},
+{
+"veh": "RJ14GL3777",
+"type": "XL",
+"driver": "Vikramjeet",
+"mobile": "9920354877",
+"since": "2026-10-16",
+"current": true
+},
+{
+"veh": "RJ14GL3877",
+"type": "XL CNG",
+"driver": "Prem Kumar",
+"mobile": "8931853927",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GL3977",
+"type": "XL",
+"driver": "Sarafat",
+"mobile": "8307737120",
+"since": "2026-05-23",
+"current": true
+},
+{
+"veh": "RJ14GL4077",
+"type": "XL",
+"driver": "Ram Abhilash Verma",
+"mobile": "9005410026",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GL4177",
+"type": "XL CNG",
+"driver": "Ashfaq",
+"mobile": "9324111144",
+"since": "2026-06-21",
+"current": true
+},
+{
+"veh": "RJ14GL4277",
+"type": "XL CNG",
+"driver": "Mohammad Wakil",
+"mobile": "8452849408",
+"since": "2026-09-01",
+"current": true
+},
+{
+"veh": "RJ14GL4377",
+"type": "XL CNG",
+"driver": "Irfan Ahmad",
+"mobile": "9730571120",
+"since": "2026-11-14",
+"current": true
+},
+{
+"veh": "RJ14GL4477",
+"type": "XL",
+"driver": "Harmindar Singh",
+"mobile": "6378867132",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "RJ14GL4577",
+"type": "XL CNG",
+"driver": "Akash Yadav",
+"mobile": "6306158496",
+"since": "2026-03-31",
+"current": true
+},
+{
+"veh": "RJ14GL4677",
+"type": "XL",
+"driver": "Durga Prasad",
+"mobile": "7571001453",
+"since": "2026-10-16",
+"current": true
+},
+{
+"veh": "RJ14GL4777",
+"type": "XL",
+"driver": "Dildar Khan",
+"mobile": "8128589956",
+"since": "2026-10-13",
+"current": true
+},
+{
+"veh": "RJ14GL4877",
+"type": "XL",
+"driver": "Rajesh Kumar",
+"mobile": "8306390236",
+"since": "2026-10-01",
+"current": true
+},
+{
+"veh": "RJ14GL5077",
+"type": "XL",
+"driver": "Ankit Patel",
+"mobile": "7390097680",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GL5177",
+"type": "XL",
+"driver": "Satish Chand Tiwari",
+"mobile": "7039556077",
+"since": "2026-06-18",
+"current": true
+},
+{
+"veh": "RJ14GL5277",
+"type": "XL",
+"driver": "Toufik",
+"mobile": "8529903240",
+"since": "2026-06-10",
+"current": true
+},
+{
+"veh": "RJ14GL5377",
+"type": "XL",
+"driver": "Salim",
+"mobile": "9571319598",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "RJ14GL5477",
+"type": "XL",
+"driver": "Rajmani",
+"mobile": "7424998077",
+"since": "2026-07-26",
+"current": true
+},
+{
+"veh": "RJ14GL5577",
+"type": "XL",
+"driver": "Saif Ali",
+"mobile": "9828246218",
+"since": "2026-04-24",
+"current": true
+},
+{
+"veh": "RJ14GL5677",
+"type": "XL",
+"driver": "Praveen Kumar Singh",
+"mobile": "9699255225",
+"since": "2026-06-07",
+"current": true
+},
+{
+"veh": "RJ14GL5777",
+"type": "XL",
+"driver": "Jaheer",
+"mobile": "8790647736",
+"since": "2026-11-02",
+"current": true
+},
+{
+"veh": "RJ14GL5877",
+"type": "XL",
+"driver": "Jakar Husain",
+"mobile": "7412807877",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GL7177",
+"type": "XXL CNG",
+"driver": "Rafik",
+"mobile": "8708019012",
+"since": "2024-09-18",
+"current": true
+},
+{
+"veh": "RJ14GL7677",
+"type": "XXL CNG",
+"driver": "Praveen Kumar",
+"mobile": "8052302910",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GL8077",
+"type": "TRALA",
+"driver": "Jugendra Singh",
+"mobile": "9759948199",
+"since": "2026-06-14",
+"current": true
+},
+{
+"veh": "RJ14GL8177",
+"type": "TRALA",
+"driver": "Pappu Singh",
+"mobile": "6283924990",
+"since": "2026-10-18",
+"current": true
+},
+{
+"veh": "RJ14GL8277",
+"type": "TRALA",
+"driver": "Shiv Singh",
+"mobile": "9625012644",
+"since": "2026-10-19",
+"current": true
+},
+{
+"veh": "RJ14GL8477",
+"type": "TRALA",
+"driver": "Parvesh",
+"mobile": "9675831192",
+"since": "2026-07-29",
+"current": true
+},
+{
+"veh": "RJ14GL8677",
+"type": "XXL",
+"driver": "Jahid Khan",
+"mobile": "8955261412",
+"since": "2024-08-29",
+"current": true
+},
+{
+"veh": "RJ14GL8877",
+"type": "XXL CNG",
+"driver": "Dilip Pandey",
+"mobile": "7235951839",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "RJ14GL8977",
+"type": "XXL",
+"driver": "Mohd Farhan",
+"mobile": "9813157673",
+"since": "2024-08-24",
+"current": true
+},
+{
+"veh": "RJ14GL9077",
+"type": "XXL",
+"driver": "Arsad",
+"mobile": "8708050388",
+"since": "2023-11-24",
+"current": true
+},
+{
+"veh": "RJ14GL9177",
+"type": "XXL CNG",
+"driver": "Pankaj Kumar",
+"mobile": "6307580488",
+"since": "2026-07-17",
+"current": true
+},
+{
+"veh": "RJ14GL9277",
+"type": "XXL CNG",
+"driver": "Amar Bahadur",
+"mobile": "9455702530",
+"since": "2026-08-02",
+"current": true
+},
+{
+"veh": "RJ14GL9377",
+"type": "XXL CNG",
+"driver": "Jafrudeen",
+"mobile": "7876404177",
+"since": "2026-08-29",
+"current": true
+},
+{
+"veh": "RJ14GL9477",
+"type": "XXL CNG",
+"driver": "Mahesh Kumar",
+"mobile": "7733010077",
+"since": "2026-11-10",
+"current": true
+},
+{
+"veh": "RJ14GL9577",
+"type": "XXL CNG",
+"driver": "Sumeet Chaturvedi",
+"mobile": "8601991001",
+"since": "2026-03-03",
+"current": true
+},
+{
+"veh": "RJ14GL9677",
+"type": "XXL CNG",
+"driver": "Dheeraj Kumar",
+"mobile": "9004691536",
+"since": "2026-08-31",
+"current": true
+},
+{
+"veh": "RJ14GL9777",
+"type": "XXL",
+"driver": "Hakmuddin",
+"mobile": "9813780492",
+"since": "2026-08-29",
+"current": true
+},
+{
+"veh": "RJ14GL9877",
+"type": "XXL",
+"driver": "Subhash Yadav",
+"mobile": "9509857601",
+"since": "2026-10-26",
+"current": true
+},
+{
+"veh": "RJ14GL9977",
+"type": "XXL",
+"driver": "Mousam Deen",
+"mobile": "9671413122",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "RJ14GN0077",
+"type": "XXL",
+"driver": "Vakeel",
+"mobile": "9813654514",
+"since": "2026-08-03",
+"current": true
+},
+{
+"veh": "RJ14GN0177",
+"type": "XXL",
+"driver": "Vinod Kumar",
+"mobile": "9161242553",
+"since": "2026-09-11",
+"current": true
+},
+{
+"veh": "RJ14GN0277",
+"type": "XXL",
+"driver": "Sahil",
+"mobile": "8882964425",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GN0377",
+"type": "XXL",
+"driver": "Varis",
+"mobile": "8769023272",
+"since": "2026-06-29",
+"current": true
+},
+{
+"veh": "RJ14GN0477",
+"type": "XXL",
+"driver": "Vasim",
+"mobile": "9050786794",
+"since": "2026-07-05",
+"current": true
+},
+{
+"veh": "RJ14GN0577",
+"type": "XXL",
+"driver": "Rohit Prajapati",
+"mobile": "8433686728",
+"since": "2026-09-05",
+"current": true
+},
+{
+"veh": "RJ14GN0677",
+"type": "XXL",
+"driver": "Aarif",
+"mobile": "8000503951",
+"since": "2026-09-13",
+"current": true
+},
+{
+"veh": "RJ14GN0877",
+"type": "XXL",
+"driver": "Badasha Khan",
+"mobile": "9671798408",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "RJ14GN0977",
+"type": "XXL",
+"driver": "Yuvraj Singh",
+"mobile": "8094136774",
+"since": "2026-11-15",
+"current": true
+},
+{
+"veh": "RJ14GN1077",
+"type": "XXL",
+"driver": "Deen Mohmad",
+"mobile": "8053517841",
+"since": "2026-05-24",
+"current": true
+},
+{
+"veh": "RJ14GN1177",
+"type": "XXL",
+"driver": "Rahul Pal",
+"mobile": "9023710643",
+"since": "2026-09-29",
+"current": true
+},
+{
+"veh": "RJ14GN1277",
+"type": "XXL",
+"driver": "Devendra Kumar Yadav",
+"mobile": "9867646445",
+"since": "2025-03-19",
+"current": true
+},
+{
+"veh": "RJ14GN1377",
+"type": "XXL",
+"driver": "Saurabh Tiwari",
+"mobile": "8756787563",
+"since": "2026-09-03",
+"current": true
+},
+{
+"veh": "RJ14GN1477",
+"type": "XXL",
+"driver": "Wajid Ali",
+"mobile": "7027527782",
+"since": "2026-11-11",
+"current": true
+},
+{
+"veh": "RJ14GN1577",
+"type": "XXL",
+"driver": "Imran",
+"mobile": "7404713279",
+"since": "2026-08-28",
+"current": true
+},
+{
+"veh": "RJ14GN1677",
+"type": "XXL",
+"driver": "Insaf",
+"mobile": "9813421680",
+"since": "2026-09-03",
+"current": true
+},
+{
+"veh": "RJ14GN1777",
+"type": "XXL",
+"driver": "Amir Khan",
+"mobile": "9057833191",
+"since": "2026-10-09",
+"current": true
+},
+{
+"veh": "RJ14GN1877",
+"type": "XXL",
+"driver": "Armaan Khan",
+"mobile": "7080670459",
+"since": "2026-10-24",
+"current": true
+},
+{
+"veh": "RJ14GN1977",
+"type": "XXL",
+"driver": "Ashish Verma",
+"mobile": "9696307097",
+"since": "2026-09-27",
+"current": true
+},
+{
+"veh": "RJ14GN2077",
+"type": "XXL",
+"driver": "Ankit Yadav",
+"mobile": "9648787052",
+"since": "2026-03-04",
+"current": true
+},
+{
+"veh": "RJ14GN2177",
+"type": "XXL",
+"driver": "Mool Chand Gotam",
+"mobile": "7571809716",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "RJ14GN2277",
+"type": "XXL",
+"driver": "Bal Thakare",
+"mobile": "6391602680",
+"since": "2026-06-19",
+"current": true
+},
+{
+"veh": "RJ14GN2477",
+"type": "XXL",
+"driver": "Tayyab",
+"mobile": "9541979351",
+"since": "2026-10-27",
+"current": true
+},
+{
+"veh": "RJ14GN2577",
+"type": "XXL",
+"driver": "Braham Dev Yadav",
+"mobile": "7044765174",
+"since": "2026-10-16",
+"current": true
+},
+{
+"veh": "RJ14GN2677",
+"type": "XXL",
+"driver": "Badri Vishal Tiwari",
+"mobile": "8174877739",
+"since": "2026-10-17",
+"current": true
+},
+{
+"veh": "RJ14GN2777",
+"type": "XXL",
+"driver": "Brijesh Singh",
+"mobile": "8795745337",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "RJ14GN2877",
+"type": "XXL",
+"driver": "Kamlesh Yadav",
+"mobile": "9594623277",
+"since": "2026-06-19",
+"current": true
+},
+{
+"veh": "RJ14GN2977",
+"type": "XXL",
+"driver": "Aasif",
+"mobile": "7027871517",
+"since": "2026-08-05",
+"current": true
+},
+{
+"veh": "RJ14GN3077",
+"type": "XXL",
+"driver": "Nitin Singh",
+"mobile": "7289849546",
+"since": "2026-06-22",
+"current": true
+},
+{
+"veh": "RJ14GN3177",
+"type": "XXL",
+"driver": "Akhtar",
+"mobile": "9991862699",
+"since": "2026-08-10",
+"current": true
+},
+{
+"veh": "RJ14GN3277",
+"type": "XXL",
+"driver": "Irfan",
+"mobile": "8708079325",
+"since": "2026-08-25",
+"current": true
+},
+{
+"veh": "RJ14GN3377",
+"type": "XXL",
+"driver": "Md Reyajuddin",
+"mobile": "8810691797",
+"since": "2026-09-30",
+"current": true
+},
+{
+"veh": "RJ14GN3477",
+"type": "XXL",
+"driver": "Wakil",
+"mobile": "8950228959",
+"since": "2025-12-02",
+"current": true
+},
+{
+"veh": "RJ14GN3577",
+"type": "XXL",
+"driver": "Kifayat Ali",
+"mobile": "9813541770",
+"since": "2026-08-24",
+"current": true
+},
+{
+"veh": "RJ14GN3677",
+"type": "XXL",
+"driver": "Sajid",
+"mobile": "8930352776",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GN3777",
+"type": "XXL",
+"driver": "Ashok Kumar",
+"mobile": "9137005283",
+"since": "2026-10-09",
+"current": true
+},
+{
+"veh": "RJ14GN3877",
+"type": "XXL",
+"driver": "Sudhir",
+"mobile": "6394641907",
+"since": "2026-04-14",
+"current": true
+},
+{
+"veh": "RJ14GN3977",
+"type": "XXL",
+"driver": "Harish Chand",
+"mobile": "7081278981",
+"since": "2026-09-02",
+"current": true
+},
+{
+"veh": "RJ14GN4077",
+"type": "XXL",
+"driver": "Munfed",
+"mobile": "9817039899",
+"since": "2026-08-22",
+"current": true
+},
+{
+"veh": "RJ14GN4177",
+"type": "XXL",
+"driver": "Sandeep",
+"mobile": "9560564810",
+"since": "2026-10-13",
+"current": true
+},
+{
+"veh": "RJ14GN4277",
+"type": "XXL",
+"driver": "Sandeep Maurya",
+"mobile": "9554607958",
+"since": "2026-11-19",
+"current": true
+},
+{
+"veh": "RJ14GN4377",
+"type": "XXL",
+"driver": "Aakib",
+"mobile": "7039752477",
+"since": "2025-06-04",
+"current": true
+},
+{
+"veh": "RJ14GN4477",
+"type": "XXL",
+"driver": "Kalmuddin",
+"mobile": "9813481274",
+"since": "2026-11-15",
+"current": true
+},
+{
+"veh": "RJ14GN4577",
+"type": "XXL",
+"driver": "Sakir",
+"mobile": "9671889179",
+"since": "2024-08-17",
+"current": true
+},
+{
+"veh": "RJ14GN4677",
+"type": "XXL",
+"driver": "Deepak Patel",
+"mobile": "9723976704",
+"since": "2026-08-29",
+"current": true
+},
+{
+"veh": "RJ14GN4777",
+"type": "XXL",
+"driver": "Ravi Nishad",
+"mobile": "9321148986",
+"since": "2026-09-23",
+"current": true
+},
+{
+"veh": "RJ14GN4877",
+"type": "XXL",
+"driver": "Tahir",
+"mobile": "8708066273",
+"since": "2026-09-12",
+"current": true
+},
+{
+"veh": "RJ14GN5077",
+"type": "XXL",
+"driver": "Manish Kumar Pandey",
+"mobile": "8452985277",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "RJ14GN5177",
+"type": "XXL",
+"driver": "Khalid",
+"mobile": "9813134538",
+"since": "2026-07-30",
+"current": true
+},
+{
+"veh": "RJ14GN5277",
+"type": "XXL",
+"driver": "Dinesh Yadav",
+"mobile": "8601111885",
+"since": "2026-02-01",
+"current": true
+},
+{
+"veh": "RJ14GN5377",
+"type": "XXL",
+"driver": "Uamakant Yadav",
+"mobile": "7068728855",
+"since": "2026-03-03",
+"current": true
+},
+{
+"veh": "RJ14GN5477",
+"type": "XXL",
+"driver": "Rampal",
+"mobile": "8780500939",
+"since": "2026-10-15",
+"current": true
+},
+{
+"veh": "RJ14GN5577",
+"type": "XXL",
+"driver": "Rajendra Kumar",
+"mobile": "7073565623",
+"since": "2026-11-11",
+"current": true
+},
+{
+"veh": "RJ14GN5677",
+"type": "XXL",
+"driver": "Shivjor Rajbhar",
+"mobile": "8291730033",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GN5877",
+"type": "XXL",
+"driver": "Imran",
+"mobile": "9813653581",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GN5977",
+"type": "XXL",
+"driver": "Niranjan Kumar",
+"mobile": "9721137282",
+"since": "2026-10-22",
+"current": true
+},
+{
+"veh": "RJ14GN6077",
+"type": "XXL",
+"driver": "Jhinku",
+"mobile": "7821042779",
+"since": "2026-11-20",
+"current": true
+},
+{
+"veh": "RJ14GN6177",
+"type": "XXL",
+"driver": "Mohd Salman",
+"mobile": "9352735772",
+"since": "2026-08-07",
+"current": true
+},
+{
+"veh": "RJ14GN6277",
+"type": "XXL",
+"driver": "Mohammad Tarif",
+"mobile": "9050020389",
+"since": "2026-10-31",
+"current": true
+},
+{
+"veh": "RJ14GN6377",
+"type": "XXL",
+"driver": "Sudhir Paswan",
+"mobile": "8104875275",
+"since": "2026-10-25",
+"current": true
+},
+{
+"veh": "RJ14GN6477",
+"type": "XXL",
+"driver": "Gyan Prakas Mishra",
+"mobile": "9565890156",
+"since": "2026-11-11",
+"current": true
+},
+{
+"veh": "RJ14GN6577",
+"type": "XXL",
+"driver": "Pawan Kumar",
+"mobile": "7208523217",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GN6677",
+"type": "XXL",
+"driver": "Santosh Kumar",
+"mobile": "8887983307",
+"since": "2026-10-27",
+"current": true
+},
+{
+"veh": "RJ14GN6877",
+"type": "XXL",
+"driver": "Sandeep Dubey",
+"mobile": "6355546389",
+"since": "2026-11-15",
+"current": true
+},
+{
+"veh": "RJ14GN6977",
+"type": "XXL",
+"driver": "Abhishek Kumar",
+"mobile": "9602902277",
+"since": "2026-09-03",
+"current": true
+},
+{
+"veh": "RJ14GN7077",
+"type": "XXL",
+"driver": "Yakub Khan",
+"mobile": "9306480061",
+"since": "2026-11-15",
+"current": true
+},
+{
+"veh": "RJ14GN7277",
+"type": "XXL",
+"driver": "Munsarif",
+"mobile": "9991280514",
+"since": "2026-09-06",
+"current": true
+},
+{
+"veh": "RJ14GN7377",
+"type": "XXL",
+"driver": "Aravaj",
+"mobile": "8118814479",
+"since": "2026-11-02",
+"current": true
+},
+{
+"veh": "RJ14GN7477",
+"type": "XXL",
+"driver": "Surjeet Singh",
+"mobile": "9079119957",
+"since": "2026-08-20",
+"current": true
+},
+{
+"veh": "RJ14GN7577",
+"type": "XXL",
+"driver": "Chhindra Singh",
+"mobile": "7375011648",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GN7677",
+"type": "XXL",
+"driver": "Dinesh Chandra Mali",
+"mobile": "7023762177",
+"since": "2026-09-01",
+"current": true
+},
+{
+"veh": "RJ14GN7877",
+"type": "XXL",
+"driver": "Ansar",
+"mobile": "9982359763",
+"since": "2026-08-25",
+"current": true
+},
+{
+"veh": "RJ14GN7977",
+"type": "XXL",
+"driver": "Ranjit Singh",
+"mobile": "6377256848",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GN8077",
+"type": "XXL",
+"driver": "Tahir Hussain",
+"mobile": "9991894608",
+"since": "2026-11-10",
+"current": true
+},
+{
+"veh": "RJ14GN8177",
+"type": "XXL",
+"driver": "Ratan Lal Regar",
+"mobile": "9119191720",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GN8277",
+"type": "XXL",
+"driver": "Aashif",
+"mobile": "9671280916",
+"since": "2026-09-09",
+"current": true
+},
+{
+"veh": "RJ14GN8377",
+"type": "TRALA",
+"driver": "Rupesh Kumar",
+"mobile": "9310223592",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GN8477",
+"type": "TRALA",
+"driver": "Nanhe",
+"mobile": "9318434857",
+"since": "2026-09-18",
+"current": true
+},
+{
+"veh": "RJ14GN8577",
+"type": "TRALA",
+"driver": "Vikas",
+"mobile": "7302110126",
+"since": "2026-11-02",
+"current": true
+},
+{
+"veh": "RJ14GN8677",
+"type": "TRALA",
+"driver": "Devender",
+"mobile": "9837271128",
+"since": "2026-06-05",
+"current": true
+},
+{
+"veh": "RJ14GN8777",
+"type": "TRALA",
+"driver": "Suleman",
+"mobile": "9634687734",
+"since": "2026-11-09",
+"current": true
+},
+{
+"veh": "RJ14GN8877",
+"type": "TRALA",
+"driver": "Pintu Singh",
+"mobile": "7678508676",
+"since": "2026-09-29",
+"current": true
+},
+{
+"veh": "RJ14GN8977",
+"type": "TRALA",
+"driver": "Sahid Khan",
+"mobile": "7060965665",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "RJ14GN9177",
+"type": "TRALA",
+"driver": "Gabbar Khan",
+"mobile": "8850919450",
+"since": "2026-08-04",
+"current": true
+},
+{
+"veh": "RJ14GN9277",
+"type": "TRALA",
+"driver": "Md Salmudin",
+"mobile": "8568084786",
+"since": "2026-10-22",
+"current": true
+},
+{
+"veh": "RJ14GN9377",
+"type": "TRALA",
+"driver": "Chand Ali",
+"mobile": "8294625446",
+"since": "2025-08-16",
+"current": true
+},
+{
+"veh": "RJ14GP8177",
+"type": "TRALA",
+"driver": "Amit",
+"mobile": "9560931802",
+"since": "2026-08-26",
+"current": true
+},
+{
+"veh": "RJ14GP8277",
+"type": "TRALA",
+"driver": "Shokeen",
+"mobile": "9991453644",
+"since": "2026-10-13",
+"current": true
+},
+{
+"veh": "RJ14GP8377",
+"type": "TRALA",
+"driver": "Hanif Khan",
+"mobile": "9929461370",
+"since": "2026-04-18",
+"current": true
+},
+{
+"veh": "RJ14GP8477",
+"type": "TRALA",
+"driver": "Kalimullah",
+"mobile": "9321554929",
+"since": "2026-08-10",
+"current": true
+},
+{
+"veh": "RJ14GP8577",
+"type": "TRALA",
+"driver": "Sonu Pal",
+"mobile": "9548568517",
+"since": "2026-04-10",
+"current": true
+},
+{
+"veh": "RJ14GP8677",
+"type": "XXL",
+"driver": "Aamir",
+"mobile": "8003161474",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "RJ14GP8877",
+"type": "XXL",
+"driver": "Rahul Kumar",
+"mobile": "9602028077",
+"since": "2026-05-10",
+"current": true
+},
+{
+"veh": "RJ14GP8977",
+"type": "XXL",
+"driver": "Sakil",
+"mobile": "9813109734",
+"since": "2026-07-29",
+"current": true
+},
+{
+"veh": "RJ14GP9077",
+"type": "XXL",
+"driver": "Yasir Khan",
+"mobile": "8930558268",
+"since": "2026-08-30",
+"current": true
+},
+{
+"veh": "RJ14GP9177",
+"type": "XXL",
+"driver": "Shrawan Kumar",
+"mobile": "9151278475",
+"since": "2026-04-03",
+"current": true
+},
+{
+"veh": "RJ14GP9477",
+"type": "XXL",
+"driver": "Tula Ram",
+"mobile": "8426870203",
+"since": "2026-11-07",
+"current": true
+},
+{
+"veh": "RJ14GP9677",
+"type": "XXL",
+"driver": "Saleem Khan",
+"mobile": "8708470194",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GP9877",
+"type": "XXL",
+"driver": "Babalu",
+"mobile": "6389690154",
+"since": "2026-11-10",
+"current": true
+},
+{
+"veh": "RJ14GP9977",
+"type": "XXL",
+"driver": "Sandeep Kumar",
+"mobile": "9785308282",
+"since": "2026-08-02",
+"current": true
+},
+{
+"veh": "RJ14GQ0177",
+"type": "XXL",
+"driver": "Ranjeet Singh",
+"mobile": "9930856402",
+"since": "2026-07-17",
+"current": true
+},
+{
+"veh": "RJ14GQ1577",
+"type": "TRALA",
+"driver": "Jakir",
+"mobile": "9991531625",
+"since": "2026-07-06",
+"current": true
+},
+{
+"veh": "RJ14GQ1677",
+"type": "TRALA",
+"driver": "Chandravir Singh",
+"mobile": "9711482531",
+"since": "2026-10-28",
+"current": true
+},
+{
+"veh": "RJ14GQ1777",
+"type": "TRALA",
+"driver": "Papu Lohar",
+"mobile": "9636907069",
+"since": "2026-07-04",
+"current": true
+},
+{
+"veh": "RJ14GQ2077",
+"type": "TRALA",
+"driver": "Sanjay Kumar",
+"mobile": "8923207236",
+"since": "2025-09-12",
+"current": true
+},
+{
+"veh": "RJ14GQ2177",
+"type": "TRALA",
+"driver": "Niyamat",
+"mobile": "8168076492",
+"since": "2026-07-17",
+"current": true
+},
+{
+"veh": "RJ14GR2677",
+"type": "XXL",
+"driver": "Ramesh Yadav",
+"mobile": "8955226677",
+"since": "2026-09-16",
+"current": true
+},
+{
+"veh": "RJ14GR2877",
+"type": "XXL",
+"driver": "Rajmani",
+"mobile": "6376300844",
+"since": "2026-11-10",
+"current": true
+},
+{
+"veh": "RJ14GR3077",
+"type": "XXL",
+"driver": "Rajesh Kumar",
+"mobile": "9628680940",
+"since": "2026-01-12",
+"current": true
+},
+{
+"veh": "RJ14GR3177",
+"type": "XXL",
+"driver": "Satyanand Singh",
+"mobile": "7851978885",
+"since": "2026-06-04",
+"current": true
+},
+{
+"veh": "RJ14GR3277",
+"type": "XXL",
+"driver": "Om Parkash",
+"mobile": "6377077238",
+"since": "2026-09-20",
+"current": true
+},
+{
+"veh": "RJ14GR3377",
+"type": "XXL",
+"driver": "Akhilesh",
+"mobile": "9670829565",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GR3577",
+"type": "XXL",
+"driver": "Kailash Nath Yadav",
+"mobile": "7052747659",
+"since": "2026-10-14",
+"current": true
+},
+{
+"veh": "RJ14GR3677",
+"type": "XXL",
+"driver": "Sunil Yadav",
+"mobile": "8799538686",
+"since": "2026-09-13",
+"current": true
+},
+{
+"veh": "RJ14GR3777",
+"type": "XXL",
+"driver": "Manoj Kumar",
+"mobile": "9324299082",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GR3877",
+"type": "XXL",
+"driver": "Mubba",
+"mobile": "9050517040",
+"since": "2026-07-12",
+"current": true
+},
+{
+"veh": "RJ14GR3977",
+"type": "XXL",
+"driver": "Vahid",
+"mobile": "8930590120",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GR4077",
+"type": "XXL",
+"driver": "Liyakat",
+"mobile": "6375380930",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "RJ14GR4177",
+"type": "XXL",
+"driver": "Ajay Kumar",
+"mobile": "7752910944",
+"since": "2026-10-29",
+"current": true
+},
+{
+"veh": "RJ14GR4277",
+"type": "XXL",
+"driver": "Deepak Sonkar",
+"mobile": "9565120550",
+"since": "2026-05-13",
+"current": true
+},
+{
+"veh": "RJ14GR4377",
+"type": "XXL",
+"driver": "Aspak",
+"mobile": "9950383658",
+"since": "2026-10-19",
+"current": true
+},
+{
+"veh": "RJ14GR5877",
+"type": "XXL",
+"driver": "Liyakat",
+"mobile": "8168520799",
+"since": "2026-10-19",
+"current": true
+},
+{
+"veh": "RJ14GR5977",
+"type": "XXL",
+"driver": "Ashraf",
+"mobile": "9813472923",
+"since": "2026-10-30",
+"current": true
+},
+{
+"veh": "RJ14GR6077",
+"type": "XXL",
+"driver": "Vikash Kumar",
+"mobile": "9517160877",
+"since": "2026-06-27",
+"current": true
+},
+{
+"veh": "RJ14GR6277",
+"type": "XXL",
+"driver": "Deepak",
+"mobile": "8795349101",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GR6377",
+"type": "XXL",
+"driver": "Momin Khan",
+"mobile": "8930758333",
+"since": "2026-11-13",
+"current": true
+},
+{
+"veh": "RJ14GR6477",
+"type": "XXL",
+"driver": "Sakil",
+"mobile": "9813900750",
+"since": "2026-10-11",
+"current": true
+},
+{
+"veh": "RJ14GR6577",
+"type": "XXL",
+"driver": "Rahul Yadav",
+"mobile": "7300182077",
+"since": "2026-06-25",
+"current": true
+},
+{
+"veh": "RJ14GR6677",
+"type": "XXL",
+"driver": "Ashwani Kumar Gautam",
+"mobile": "9315171634",
+"since": "2026-11-10",
+"current": true
+},
+{
+"veh": "RJ14GR6977",
+"type": "XXL",
+"driver": "Tilakram Nishad",
+"mobile": "9305954458",
+"since": "2026-09-23",
+"current": true
+},
+{
+"veh": "RJ14GR7177",
+"type": "XXL",
+"driver": "Sajid",
+"mobile": "7988842929",
+"since": "2026-06-30",
+"current": true
+},
+{
+"veh": "RJ14GR7377",
+"type": "XXL",
+"driver": "Samay Deen",
+"mobile": "9549702824",
+"since": "2026-11-02",
+"current": true
+},
+{
+"veh": "RJ14GR7477",
+"type": "XXL",
+"driver": "Sahrif",
+"mobile": "8955422017",
+"since": "2026-09-22",
+"current": true
+},
+{
+"veh": "RJ14GR7577",
+"type": "XXL",
+"driver": "Deepak Yadav",
+"mobile": "9892233585",
+"since": "2026-02-27",
+"current": true
+},
+{
+"veh": "RJ14GR7877",
+"type": "XXL",
+"driver": "Pawan Singh",
+"mobile": "8949622121",
+"since": "2026-11-06",
+"current": true
+},
+{
+"veh": "RJ14GR7977",
+"type": "XXL",
+"driver": "Islam",
+"mobile": "7206995349",
+"since": "2026-11-15",
+"current": true
+},
+{
+"veh": "RJ14GR8077",
+"type": "XXL",
+"driver": "Saddam",
+"mobile": "9518600902",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "RJ14GR8177",
+"type": "XXL",
+"driver": "Mustak",
+"mobile": "8828955075",
+"since": "2026-10-13",
+"current": true
+},
+{
+"veh": "RJ14GR8277",
+"type": "XXL",
+"driver": "Abhinav Yadav",
+"mobile": "7393868277",
+"since": "2026-01-30",
+"current": true
+},
+{
+"veh": "RJ14GR8377",
+"type": "XXL",
+"driver": "Ashik",
+"mobile": "7027728577",
+"since": "2026-08-22",
+"current": true
+},
+{
+"veh": "RJ14GR8477",
+"type": "XXL",
+"driver": "Rohit Yadav",
+"mobile": "8467811170",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GR8577",
+"type": "XXL",
+"driver": "Shivaji Yadav",
+"mobile": "9081409088",
+"since": "2026-05-27",
+"current": true
+},
+{
+"veh": "RJ14GR8677",
+"type": "XXL",
+"driver": "Akbal",
+"mobile": "8527161887",
+"since": "2026-03-03",
+"current": true
+},
+{
+"veh": "RJ14GR8877",
+"type": "XXL",
+"driver": "Ayub",
+"mobile": "9050932091",
+"since": "2026-09-20",
+"current": true
+},
+{
+"veh": "RJ14GR8977",
+"type": "XXL",
+"driver": "Suresh Kumar",
+"mobile": "9351101952",
+"since": "2026-07-07",
+"current": true
+},
+{
+"veh": "RJ14GR9077",
+"type": "XXL",
+"driver": "Mubarik",
+"mobile": "8168196050",
+"since": "2026-09-13",
+"current": true
+},
+{
+"veh": "RJ14GR9177",
+"type": "XXL",
+"driver": "Sajid",
+"mobile": "8607449560",
+"since": "2026-08-18",
+"current": true
+},
+{
+"veh": "RJ14GR9277",
+"type": "XXL",
+"driver": "Suraj",
+"mobile": "8290190877",
+"since": "2026-11-08",
+"current": true
+},
+{
+"veh": "RJ14GR9377",
+"type": "XXL",
+"driver": "Subhash Chandra",
+"mobile": "8299191819",
+"since": "2026-10-22",
+"current": true
+},
+{
+"veh": "RJ14GR9477",
+"type": "XXL",
+"driver": "Mohammad Kaif",
+"mobile": "8398026115",
+"since": "2026-09-07",
+"current": true
+},
+{
+"veh": "RJ14GR9577",
+"type": "XXL",
+"driver": "Shamsher Ali",
+"mobile": "7400125431",
+"since": "2026-11-14",
+"current": true
+},
+{
+"veh": "RJ14GR9677",
+"type": "XXL",
+"driver": "Rajesh Kr Pal",
+"mobile": "9920195499",
+"since": "2026-07-19",
+"current": true
+},
+{
+"veh": "RJ14GR9777",
+"type": "XXL",
+"driver": "Gurdip Kumar",
+"mobile": "9670590832",
+"since": "2026-10-24",
+"current": true
+},
+{
+"veh": "RJ14GR9877",
+"type": "XXL",
+"driver": "Taj Mohd",
+"mobile": "9794584849",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GR9977",
+"type": "XXL",
+"driver": "Gyan Chandra",
+"mobile": "6307254364",
+"since": "2026-11-20",
+"current": true
+},
+{
+"veh": "RJ14GT0077",
+"type": "XXL",
+"driver": "Sikandar Yadav",
+"mobile": "9588786259",
+"since": "2026-07-09",
+"current": true
+},
+{
+"veh": "RJ14GT0177",
+"type": "XXL",
+"driver": "Sandeep Yadav",
+"mobile": "7297883576",
+"since": "2026-07-26",
+"current": true
+},
+{
+"veh": "RJ14GT0277",
+"type": "XXL",
+"driver": "Niraj Kumar",
+"mobile": "7860347344",
+"since": "2026-06-14",
+"current": true
+},
+{
+"veh": "RJ14GT0377",
+"type": "XXL",
+"driver": "Khalid",
+"mobile": "9529280477",
+"since": "2026-10-15",
+"current": true
+},
+{
+"veh": "RJ14GT0477",
+"type": "XXL",
+"driver": "Chandan",
+"mobile": "9140298284",
+"since": "2026-10-28",
+"current": true
+},
+{
+"veh": "RJ14GT0577",
+"type": "XXL",
+"driver": "Rashid",
+"mobile": "9772510365",
+"since": "2026-10-19",
+"current": true
+},
+{
+"veh": "RJ14GT0677",
+"type": "XXL",
+"driver": "Bipul Dubey",
+"mobile": "6390591438",
+"since": "2026-10-29",
+"current": true
+},
+{
+"veh": "RJ14GT0877",
+"type": "XXL",
+"driver": "Harendra Kumar",
+"mobile": "8299765569",
+"since": "2026-10-19",
+"current": true
+},
+{
+"veh": "RJ14GT0977",
+"type": "XXL",
+"driver": "Shubham",
+"mobile": "7317423709",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GT1077",
+"type": "XXL",
+"driver": "Rinkaj",
+"mobile": "8303342322",
+"since": "2026-03-25",
+"current": true
+},
+{
+"veh": "RJ14GT1177",
+"type": "XXL",
+"driver": "Ashok Kumar Yadav",
+"mobile": "9712015369",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GT1277",
+"type": "XXL",
+"driver": "Lakshmi Narayan",
+"mobile": "9116508977",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "RJ14GT1377",
+"type": "XXL",
+"driver": "Pradeep Dubey",
+"mobile": "7208631718",
+"since": "2026-08-07",
+"current": true
+},
+{
+"veh": "RJ14GT1577",
+"type": "TRALA",
+"driver": "Subrati",
+"mobile": "8307521627",
+"since": "2026-10-13",
+"current": true
+},
+{
+"veh": "RJ14GT1877",
+"type": "XXL",
+"driver": "Abbas Khan",
+"mobile": "8000494371",
+"since": "2026-06-21",
+"current": true
+},
+{
+"veh": "RJ14GT1977",
+"type": "XXL",
+"driver": "Nagendra Yadav",
+"mobile": "9022320710",
+"since": "2026-11-07",
+"current": true
+},
+{
+"veh": "RJ14GT2077",
+"type": "XXL",
+"driver": "Abdul Suban",
+"mobile": "9728820453",
+"since": "2026-11-04",
+"current": true
+},
+{
+"veh": "RJ14GT2177",
+"type": "XXL",
+"driver": "Dinesh Mahato",
+"mobile": "9034636907",
+"since": "2025-12-23",
+"current": true
+},
+{
+"veh": "RJ14GT2277",
+"type": "XXL",
+"driver": "Afjal",
+"mobile": "9050181471",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GT2377",
+"type": "XXL",
+"driver": "Mangi Lal Acharya",
+"mobile": "9828767277",
+"since": "2024-10-06",
+"current": true
+},
+{
+"veh": "RJ14GT2477",
+"type": "XXL",
+"driver": "Sakil",
+"mobile": "7988589076",
+"since": "2026-08-24",
+"current": true
+},
+{
+"veh": "RJ14GT2677",
+"type": "XXL",
+"driver": "Amjad Khan",
+"mobile": "9813659377",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "RJ14GT4177",
+"type": "XXL",
+"driver": "Shri Kant Tiwari",
+"mobile": "9664332572",
+"since": "2026-05-21",
+"current": true
+},
+{
+"veh": "RJ14GT4277",
+"type": "XXL",
+"driver": "Brijesh Kumar Panday",
+"mobile": "8307070455",
+"since": "2026-05-12",
+"current": true
+},
+{
+"veh": "RJ14GT4377",
+"type": "XXL",
+"driver": "Akash",
+"mobile": "9638691298",
+"since": "2026-08-09",
+"current": true
+},
+{
+"veh": "RJ14GT4477",
+"type": "XXL",
+"driver": "Ajeet",
+"mobile": "9452994231",
+"since": "2026-10-17",
+"current": true
+},
+{
+"veh": "RJ14GT4577",
+"type": "XXL",
+"driver": "Avadhesh Kumar",
+"mobile": "9079350445",
+"since": "2026-11-04",
+"current": true
+},
+{
+"veh": "RJ14GT4677",
+"type": "XXL",
+"driver": "Kaushal Kumar",
+"mobile": "7607916777",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GT4877",
+"type": "XXL",
+"driver": "Santosh Kumar Patel",
+"mobile": "9219161316",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "RJ14GT5077",
+"type": "XXL",
+"driver": "Shyam Dhari Saroj",
+"mobile": "8787209267",
+"since": "2026-11-12",
+"current": true
+},
+{
+"veh": "RJ14GT5177",
+"type": "XXL",
+"driver": "Shani Yadav",
+"mobile": "8429007674",
+"since": "2026-10-25",
+"current": true
+},
+{
+"veh": "RJ14GT5277",
+"type": "XXL",
+"driver": "Shokat Ali",
+"mobile": "7015840789",
+"since": "2026-09-24",
+"current": true
+},
+{
+"veh": "RJ14GT5377",
+"type": "XXL",
+"driver": "Khalid",
+"mobile": "8398027670",
+"since": "2026-09-06",
+"current": true
+},
+{
+"veh": "RJ14GT5477",
+"type": "XXL",
+"driver": "Irfan Khan",
+"mobile": "8168723406",
+"since": "2026-03-22",
+"current": true
+},
+{
+"veh": "RJ14GT5577",
+"type": "XXL",
+"driver": "Munfed",
+"mobile": "9518168352",
+"since": "2026-09-15",
+"current": true
+},
+{
+"veh": "RJ14GT5677",
+"type": "XXL",
+"driver": "Amjad Khan",
+"mobile": "9368958167",
+"since": "2026-11-16",
+"current": true
+},
+{
+"veh": "RJ14GT5877",
+"type": "XXL",
+"driver": "Mousim",
+"mobile": "7015086973",
+"since": "2026-07-12",
+"current": true
+},
+{
+"veh": "RJ14GT5977",
+"type": "TRALA",
+"driver": "Mukhtar Shekh",
+"mobile": "7087208366",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "RJ14GT8277",
+"type": "4 XL",
+"driver": "Sanjeet Kumar",
+"mobile": "9670097629",
+"since": "2026-09-17",
+"current": true
+},
+{
+"veh": "RJ14GT8377",
+"type": "4 XL",
+"driver": "Vikash Pandey",
+"mobile": "7565096319",
+"since": "2026-03-14",
+"current": true
+},
+{
+"veh": "RJ14GT8477",
+"type": "4 XL",
+"driver": "Dhruv Narayan Pandey",
+"mobile": "8418849481",
+"since": "2026-10-17",
+"current": true
+},
+{
+"veh": "RJ14GT8577",
+"type": "4 XL",
+"driver": "Mahinder Singh Yadav",
+"mobile": "9892287172",
+"since": "2026-10-02",
+"current": true
+},
+{
+"veh": "RJ14GT8677",
+"type": "4 XL",
+"driver": "Vidya Parsad",
+"mobile": "9326656518",
+"since": "2026-10-11",
+"current": true
+},
+{
+"veh": "RJ14GU4077",
+"type": "XXXL",
+"driver": "Sonu Singh",
+"mobile": "8881728924",
+"since": "2026-10-08",
+"current": true
+},
+{
+"veh": "RJ14GU4177",
+"type": "XXXL",
+"driver": "Akhtar",
+"mobile": "9694316755",
+"since": "2026-11-17",
+"current": true
+},
+{
+"veh": "RJ14GU4277",
+"type": "XXXL",
+"driver": "Subhash Chandra",
+"mobile": "9473830534",
+"since": "2026-08-24",
+"current": true
+},
+{
+"veh": "RJ14GU4377",
+"type": "XXXL",
+"driver": "Bhagwat Singh",
+"mobile": "7427822406",
+"since": "2025-12-31",
+"current": true
+},
+{
+"veh": "RJ14GU4477",
+"type": "XXXL",
+"driver": "Sarb Jeet Chaudhary",
+"mobile": "9628458131",
+"since": "2025-12-22",
+"current": true
+},
+{
+"veh": "RJ14GU4577",
+"type": "XXXL",
+"driver": "Saleem",
+"mobile": "9351521451",
+"since": "2026-09-09",
+"current": true
+},
+{
+"veh": "RJ14GU4777",
+"type": "XXXL",
+"driver": "Om Prakash",
+"mobile": "7827856977",
+"since": "2025-12-21",
+"current": true
+},
+{
+"veh": "RJ14GU4877",
+"type": "XXXL",
+"driver": "Yogesh Kumar",
+"mobile": "8475932490",
+"since": "2026-11-19",
+"current": true
+},
+{
+"veh": "RJ14GU4977",
+"type": "XXXL",
+"driver": "Samsuddin",
+"mobile": "7877473695",
+"since": "2026-09-11",
+"current": true
+},
+{
+"veh": "RJ14GU5077",
+"type": "XXXL",
+"driver": "Aditya Kumar",
+"mobile": "7303923492",
+"since": "2026-10-10",
+"current": true
+},
+{
+"veh": "RJ14GU8977",
+"type": "XXL",
+"driver": "Rohit",
+"mobile": "9057275714",
+"since": "2026-09-06",
+"current": true
+},
+{
+"veh": "RJ14GU9077",
+"type": "XXL",
+"driver": "Arsad",
+"mobile": "8708050388",
+"since": "2026-08-26",
+"current": true
+},
+{
+"veh": "RJ14GU9277",
+"type": "XXL",
+"driver": "Aabid",
+"mobile": "8307514100",
+"since": "2026-11-13",
+"current": true
+},
+{
+"veh": "RJ14GU9377",
+"type": "XXL",
+"driver": "Manoj Kumar",
+"mobile": "7073902976",
+"since": "2026-05-28",
+"current": true
+},
+{
+"veh": "RJ14GU9477",
+"type": "XXL",
+"driver": "Gulab Singh",
+"mobile": "8600941175",
+"since": "2026-07-19",
+"current": true
+},
+{
+"veh": "RJ14GV0677",
+"type": "XXXL",
+"driver": "Arun Kumar Panday",
+"mobile": "8429447713",
+"since": "2026-10-04",
+"current": true
+},
+{
+"veh": "RJ14GV0877",
+"type": "XXXL",
+"driver": "Aditya",
+"mobile": "7408777204",
+"since": "2026-10-05",
+"current": true
+},
+{
+"veh": "RJ14GV0977",
+"type": "XXXL",
+"driver": "Alakh Kumar",
+"mobile": "9559562096",
+"since": "2026-10-04",
+"current": true
+},
+{
+"veh": "RJ14GV1077",
+"type": "XXXL",
+"driver": "Rajendra Kumar",
+"mobile": "9928812150",
+"since": "2026-06-10",
+"current": true
+},
+{
+"veh": "RJ14GV1177",
+"type": "XXXL",
+"driver": "Arun Kumar",
+"mobile": "9984875634",
+"since": "2026-11-18",
+"current": true
+},
+{
+"veh": "RJ14GV4277",
+"type": "XXL",
+"driver": "Abdul Hannan",
+"mobile": "9306924718",
+"since": "2026-09-30",
+"current": true
+},
+{
+"veh": "RJ14GV4377",
+"type": "XXL",
+"driver": "Sandeep Kumar Singh",
+"mobile": "8451832863",
+"since": "2026-09-26",
+"current": true
+},
+{
+"veh": "RJ14GV4477",
+"type": "XXL",
+"driver": "Faij",
+"mobile": "9991144135",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "RJ14GV4577",
+"type": "XXL",
+"driver": "Aarif Khan",
+"mobile": "7890441230",
+"since": "2026-09-30",
+"current": true
+},
+{
+"veh": "RJ14GV4677",
+"type": "XXL",
+"driver": "Arshad",
+"mobile": "9813486786",
+"since": "2026-09-30",
+"current": true
+},
+{
+"veh": "RJ14GV4777",
+"type": "XXL",
+"driver": "Najim",
+"mobile": "8569877559",
+"since": "2026-09-30",
+"current": true
+},
+{
+"veh": "RJ14GV4877",
+"type": "XXL",
+"driver": "Aslam",
+"mobile": "8307651397",
+"since": "2026-11-01",
+"current": true
+},
+{
+"veh": "RJ14GV4977",
+"type": "XXL",
+"driver": "Mohit Kumar Pandey",
+"mobile": "7217635227",
+"since": "2026-09-17",
+"current": true
+},
+{
+"veh": "RJ14GV5077",
+"type": "XXL",
+"driver": "Dheeraj Yadav",
+"mobile": "6387787087",
+"since": "2026-10-10",
+"current": true
+},
+{
+"veh": "RJ14GV5177",
+"type": "XXL",
+"driver": "Indal Kumar",
+"mobile": "9956211545",
+"since": "2026-09-15",
+"current": true
+},
+{
+"veh": "RJ14GV5277",
+"type": "4 XL",
+"driver": "Davendra Singh",
+"mobile": "7550656144",
+"since": "2026-10-11",
+"current": true
+},
+{
+"veh": "RJ14GV5377",
+"type": "4 XL",
+"driver": "Dhiraj Kumar",
+"mobile": "9120323693",
+"since": "2026-10-06",
+"current": true
+},
+{
+"veh": "RJ14GV5477",
+"type": "4 XL",
+"driver": "Mohd Merajuddin",
+"mobile": "8235985077",
+"since": "2026-10-10",
+"current": true
+},
+{
+"veh": "RJ14GV5577",
+"type": "4 XL",
+"driver": "Virendra Pratap",
+"mobile": "9702724006",
+"since": "2026-10-21",
+"current": true
+},
+{
+"veh": "RJ14GV5677",
+"type": "4 XL",
+"driver": "Suraj",
+"mobile": "7408618273",
+"since": "2026-10-10",
+"current": true
+},
+{
+"veh": "RJ14GV5777",
+"type": "XXXL",
+"driver": "Ashish Saroj",
+"mobile": "8176014998",
+"since": "2026-10-25",
+"current": true
+},
+{
+"veh": "RJ14GV5877",
+"type": "XXXL",
+"driver": "Manish",
+"mobile": "9813732677",
+"since": "2026-10-26",
+"current": true
+},
+{
+"veh": "RJ14GV5977",
+"type": "XXXL",
+"driver": "Jakir",
+"mobile": "8053864273",
+"since": "2026-10-25",
+"current": true
+},
+{
+"veh": "RJ14GV6077",
+"type": "XXXL",
+"driver": "Ikbal",
+"mobile": "9610504877",
+"since": "2026-10-24",
+"current": true
+},
+{
+"veh": "RJ14GV6277",
+"type": "XXXL",
+"driver": "Dharmendra Chudhary",
+"mobile": "9918151395",
+"since": "2026-10-24",
+"current": true
+},
+{
+"veh": "RJ14GV6377",
+"type": "XXL",
+"driver": "Firoj Ali",
+"mobile": "9453838659",
+"since": "2026-10-29",
+"current": true
+},
+{
+"veh": "RJ14GV6477",
+"type": "XXL",
+"driver": "Riyajat Ali",
+"mobile": "8708830826",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "RJ14GV6577",
+"type": "XXL",
+"driver": "Ram Bhawan",
+"mobile": "8080801577",
+"since": "2026-11-05",
+"current": true
+},
+{
+"veh": "RJ14GV7177",
+"type": "XXL",
+"driver": "Jahid Khan",
+"mobile": "9257570077",
+"since": "2026-11-03",
+"current": true
+},
+{
+"veh": "RJ14GV7277",
+"type": "XXL",
+"driver": "Virendra",
+"mobile": "9235430437",
+"since": "2026-10-29",
+"current": true
+},
+{
+"veh": "RJ14GV7477",
+"type": "XXL",
+"driver": "Aash Mohammad",
+"mobile": "9501498573",
+"since": "2026-10-29",
+"current": true
+},
+{
+"veh": "RJ14GV7577",
+"type": "XXL",
+"driver": "Vishal Pandey",
+"mobile": "7238907989",
+"since": "2026-10-29",
+"current": true
+},
+{
+"veh": "RJ14GV7877",
+"type": "XXL",
+"driver": "Rajavant Kumar Gaur",
+"mobile": "7073422477",
+"since": "2026-10-31",
+"current": true
+},
+{
+"veh": "RJ14GV7977",
+"type": "XXL",
+"driver": "Sanjeet Kumar Singh",
+"mobile": "7521830521",
+"since": "2026-10-30",
+"current": true
+},
+{
+"veh": "RJ14GV8177",
+"type": "XXL",
+"driver": "Jakar",
+"mobile": "8875180423",
+"since": "2026-10-30",
+"current": true
+}
+]
+}
