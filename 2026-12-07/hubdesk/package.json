@@ -1,0 +1,23 @@
+{
+  "name": "brl-hub-desk",
+  "version": "2.1.0",
+  "description": "BRL Rewari Hub Desk (Node.js + MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node cli.js setup",
+    "tick": "node cli.js tick"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.3.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
